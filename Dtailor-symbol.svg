@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 363 334" width="363" height="334">
+  <defs>
+    <linearGradient id="bronze" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E9C7AC"/>
+      <stop offset="45%" stop-color="#CFA080"/>
+      <stop offset="100%" stop-color="#A57557"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#bronze)" fill-rule="evenodd" d="M 24.0 24.0 L 60.0 88.0 L 227.0 87.0 L 258.0 139.0 L 267.0 123.0 L 237.0 71.0 L 69.0 71.0 L 52.0 42.0 L 230.0 40.0 L 265.0 59.0 L 292.0 105.0 L 228.0 222.0 L 155.0 222.0 L 146.0 239.0 L 238.0 238.0 L 303.0 126.0 L 320.0 154.0 L 250.0 264.0 L 109.0 270.0 L 194.0 119.0 L 125.0 118.0 L 132.0 103.0 L 26.0 285.0 L 45.0 285.0 L 132.0 134.0 L 166.0 136.0 L 80.0 285.0 L 238.0 285.0 L 276.0 263.0 L 339.0 155.0 L 272.0 42.0 L 230.0 24.0 Z"/>
+</svg>

@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>디테일러 (D'tailor) | 용인 기흥 썬팅 · 신차패키지 전문점</title>
+<meta name="description" content="출고의 끝, 디테일의 시작. 경기 용인시 기흥구 프리미엄 신차검수·썬팅·신차패키지·PPF 전문점 디테일러(D'tailor) 공식 홈페이지. 전화 문의 0507-1359-4558">
+<meta property="og:type" content="website">
+<meta property="og:title" content="디테일러 (D'tailor) | 용인 기흥 썬팅 · 신차패키지">
+<meta property="og:description" content="출고의 끝, 디테일의 시작. 용인 기흥구 구성로 173 프리미엄 신차패키지·썬팅 전문점">
+<meta property="og:image" content="https://vpdrnls9628-byte.github.io/redesigned-computing-machine/hero.png">
+<link rel="icon" type="image/svg+xml" href="Dtailor-symbol.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /*
+    Concept options considered:
+    1. Matte-black automotive tinting bay under crisp linear white LED bars (glossy obsidian floor, cool aluminum silver, frosted glass).
+    2. An inspection clipboard sheet on brushed aluminum (pale paper, black ink grids, red pen marks).
+    3. A deep smoked-tint glass swatch book laid out horizontally in sunlight.
+
+    Chosen: #1 Matte-black & obsidian automotive studio bay — matches SHADE's dark high-end showroom feel and fits D'tailor (용인 기흥 썬팅·신차패키지 전문점).
+    Ground: #0B0C0E, Elevated surface: #14161A, Text: #F4F5F7 / #A1A7B3, Hairline: rgba(255,255,255,0.12), Accent: #DCE5EF.
+  */
+
+  :root {
+    --bg: #0B0C0E;
+    --surface: #14161A;
+    --surface-2: #1B1E24;
+    --line: rgba(255, 255, 255, 0.12);
+    --line-strong: rgba(255, 255, 255, 0.24);
+    --ink: #F4F5F7;
+    --muted: #A1A7B3;
+    --accent: #E2C5AE;
+    --accent-ink: #0B0C0E;
+    --bronze: #C99D7E;
+    --nav-h: 64px;
+    --radius: 12px;
+    --maxw: 1120px;
+  }
+
+  * { box-sizing: border-box; }
+  html {
+    scroll-behavior: smooth;
+    background: var(--bg);
+    color: var(--ink);
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    padding-bottom: 24px;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  button, input, select, textarea { font-family: inherit; }
+
+  .display-en {
+    font-family: "Barlow Condensed", "Pretendard", sans-serif;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  /* Header */
+  .header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--nav-h);
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 50;
+    background: rgba(11, 12, 14, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .header-inner {
+    width: 100%;
+    max-width: var(--maxw);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+  }
+  .brand-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 1px solid rgba(201, 157, 126, 0.35);
+  }
+  .brand-en {
+    font-family: "Barlow Condensed", "Pretendard", sans-serif;
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .brand-ko {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  .nav {
+    display: none;
+    align-items: center;
+    gap: 28px;
+  }
+  .nav a {
+    font-family: "Barlow Condensed", "Pretendard", sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.14em;
+    color: rgba(244, 245, 247, 0.8);
+    transition: color 0.18s ease;
+    padding: 10px 0;
+  }
+  .nav a:hover { color: #FFFFFF; }
+
+  .menu-btn {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 18px;
+  }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: var(--nav-h);
+    left: 0;
+    right: 0;
+    background: rgba(14, 16, 20, 0.98);
+    border-bottom: 1px solid var(--line);
+    padding: 12px 20px 20px;
+    z-index: 49;
+  }
+  .mobile-menu.open { display: block; }
+  .mobile-menu a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 15px;
+    color: var(--ink);
+  }
+  .mobile-menu a span {
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  @media (min-width: 820px) {
+    .nav { display: flex; }
+    .menu-btn { display: none; }
+    .mobile-menu { display: none !important; }
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    min-height: 92svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: calc(var(--nav-h) + 40px) 22px 64px;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: brightness(0.58) contrast(1.06);
+  }
+  .hero-shade {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 50% 42%, rgba(11, 12, 14, 0.16) 0%, rgba(11, 12, 14, 0.72) 74%, #0B0C0E 100%),
+      linear-gradient(180deg, rgba(11, 12, 14, 0.55) 0%, rgba(11, 12, 14, 0.15) 45%, #0B0C0E 100%);
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+    text-align: center;
+  }
+  .hero-note {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(11, 12, 14, 0.5);
+    font-size: 13px;
+    color: rgba(244, 245, 247, 0.88);
+    margin-bottom: 22px;
+  }
+  .hero h1 {
+    margin: 0 0 18px;
+    font-size: clamp(34px, 7.2vw, 62px);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.18;
+    color: #FFFFFF;
+    word-break: keep-all;
+  }
+  .hero p {
+    margin: 0 auto 34px;
+    max-width: 520px;
+    font-size: clamp(15px, 2.2vw, 18px);
+    color: rgba(244, 245, 247, 0.82);
+    word-break: keep-all;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+  .btn {
+    min-height: 48px;
+    padding: 0 24px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .btn-primary:hover { background: #FFFFFF; }
+  .btn-ghost {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.28);
+    color: #FFFFFF;
+  }
+  .btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.45);
+  }
+
+  /* Sections */
+  section.block {
+    padding: 72px 20px;
+    max-width: var(--maxw);
+    margin: 0 auto;
+  }
+  .section-head {
+    margin-bottom: 32px;
+  }
+  .section-head h2 {
+    margin: 0 0 10px;
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    word-break: keep-all;
+  }
+  .section-head p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 600px;
+    word-break: keep-all;
+  }
+  .divider {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    height: 1px;
+    background: var(--line);
+  }
+
+  /* Brand Pillars */
+  .pillars {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 760px) {
+    .pillars { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  }
+  .pillar {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 26px 24px;
+  }
+  .pillar-num {
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .pillar h3 {
+    margin: 0 0 8px;
+    font-size: 19px;
+    font-weight: 600;
+  }
+  .pillar p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14.5px;
+    word-break: keep-all;
+  }
+
+  .brand-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 22px;
+  }
+  .brand-chip {
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  /* Showcase */
+  .showcase {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  @media (min-width: 760px) {
+    .showcase { grid-template-columns: 1fr 1fr; gap: 22px; }
+  }
+  .show-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .show-img {
+    aspect-ratio: 16 / 10;
+    width: 100%;
+    object-fit: cover;
+  }
+  .show-body {
+    padding: 22px 24px 24px;
+  }
+  .show-body h3 {
+    margin: 0 0 8px;
+    font-size: 20px;
+    font-weight: 600;
+  }
+  .show-body p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14.5px;
+    word-break: keep-all;
+  }
+
+  /* Packages */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+  }
+  .tab {
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .tab.active {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+
+  .pkg-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 760px) {
+    .pkg-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  }
+  .pkg {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 26px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .pkg.hidden { display: none; }
+  .pkg-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .pkg h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .pkg-tag {
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .pkg-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #D2D6DE;
+    font-size: 14.5px;
+    flex: 1;
+  }
+  .pkg-list li {
+    padding-left: 14px;
+    position: relative;
+  }
+  .pkg-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 5px;
+    height: 1px;
+    background: var(--muted);
+  }
+  .pkg-foot {
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .pkg-price {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .pkg-link {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+    background: none;
+    border: none;
+    padding: 0 4px;
+    cursor: pointer;
+  }
+
+  /* Media Banner */
+  .media-banner {
+    background: linear-gradient(135deg, #161920 0%, #0E1014 100%);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 36px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
+  }
+  @media (min-width: 760px) {
+    .media-banner {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: 44px 40px;
+    }
+  }
+  .media-banner h3 {
+    margin: 0 0 8px;
+    font-size: clamp(22px, 3.2vw, 28px);
+    font-weight: 700;
+  }
+  .media-banner p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 540px;
+    word-break: keep-all;
+  }
+
+  /* Location */
+  .loc-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  @media (min-width: 820px) {
+    .loc-grid { grid-template-columns: 1.2fr 0.8fr; align-items: stretch; }
+  }
+  .map-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    min-height: 280px;
+  }
+  .map-box iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 280px;
+    border: 0;
+    display: block;
+  }
+  .info-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 26px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .info-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .info-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .info-label {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .info-val {
+    font-size: 15.5px;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+  .info-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* Contact form */
+  .form-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 28px 24px;
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 720px) {
+    .form-grid { grid-template-columns: 1fr 1fr; }
+    .form-full { grid-column: 1 / -1; }
+  }
+  label.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .input {
+    width: 100%;
+    min-height: 48px;
+    border-radius: 10px;
+    border: 1px solid var(--line-strong);
+    background: var(--bg);
+    color: var(--ink);
+    padding: 0 14px;
+    font-size: 15px;
+    outline: none;
+  }
+  .input:focus { border-color: var(--accent); }
+  textarea.input {
+    min-height: 100px;
+    padding: 12px 14px;
+    resize: vertical;
+  }
+  .form-result {
+    display: none;
+    margin-top: 18px;
+    padding: 16px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--line-strong);
+    font-size: 14.5px;
+    color: var(--ink);
+    white-space: pre-wrap;
+  }
+  .form-result.show { display: block; }
+
+  /* Footer */
+  footer {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 40px 20px calc(92px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  .footer-brand {
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+
+  /* Floating chat button (SHADE-inspired) */
+  .fab {
+    position: fixed;
+    right: 20px;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    height: 54px;
+    padding: 0 20px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    border: none;
+    font-size: 14.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    cursor: pointer;
+    z-index: 60;
+  }
+  .fab:active { transform: scale(0.97); }
+
+  /* Sheet modal */
+  .modal-back {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.68);
+    z-index: 80;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-back.open { display: flex; }
+  @media (min-width: 640px) {
+    .modal-back { align-items: center; }
+  }
+  .modal {
+    width: 100%;
+    max-width: 420px;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: 16px;
+    padding: 24px 22px calc(22px + env(safe-area-inset-bottom));
+  }
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .modal-head h3 {
+    margin: 0;
+    font-size: 18px;
+  }
+  .close-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    font-size: 18px;
+    cursor: pointer;
+  }
+  .modal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .modal-actions a {
+    min-height: 48px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 15px;
+    color: var(--ink);
+  }
+  .modal-actions a.primary-row {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+
+  .preview-banner {
+    background: #1B2028;
+    border-bottom: 1px solid var(--line);
+    color: #CBD3DF;
+    font-size: 12.5px;
+    text-align: center;
+    padding: 8px 16px;
+    margin-top: var(--nav-h);
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a href="#top" class="brand">
+      <img src="logo-detailer.png" alt="디테일러 로고" class="brand-logo">
+      <span class="brand-en" style="text-transform:none;letter-spacing:0.12em;">D'tailor</span>
+      <span class="brand-ko">디테일러</span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#brand">BRAND</a>
+      <a href="#service">SERVICE</a>
+      <a href="#package">PACKAGE</a>
+      <a href="#location">LOCATION</a>
+      <a href="#contact">CONSULT</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기">☰</button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#brand">브랜드 철학 <span>BRAND</span></a>
+  <a href="#service">시공 안내 <span>SERVICE</span></a>
+  <a href="#package">신차패키지 <span>PACKAGE</span></a>
+  <a href="#location">오시는 길 <span>LOCATION</span></a>
+  <a href="#contact">간편 견적 문의 <span>CONSULT</span></a>
+</div>
+
+<section class="hero" id="top">
+  <img src="hero.png" alt="디테일러 시공 스튜디오" class="hero-bg">
+  <div class="hero-shade"></div>
+  <div class="hero-inner">
+    <div class="hero-note">용인 기흥 · 현대 / 기아 신차패키지 &amp; 썬팅</div>
+    <h1>출고의 끝,<br>디테일의 시작</h1>
+    <p>진실성 있는 시공, 명쾌한 상담.<br>출고부터 인도까지 디테일러가 당신의 설렘과 함께합니다.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-primary">빠른 시공 상담</a>
+      <a href="#package" class="btn btn-ghost">신차패키지 보기</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="block" id="brand">
+  <div class="section-head">
+    <h2>정직하게, 꼼꼼하게, 기본부터</h2>
+    <p>차량을 맡기시는 순간부터 출고되는 날까지, 눈으로 보이지 않는 디테일까지 놓치지 않습니다.</p>
+  </div>
+  <div class="pillars">
+    <article class="pillar">
+      <div class="pillar-num">01</div>
+      <h3>정밀 신차검수</h3>
+      <p>도장·단차·유리·실내 내장재까지 체크리스트 기반으로 꼼꼼히 확인하고 사진으로 공유드립니다.</p>
+    </article>
+    <article class="pillar">
+      <div class="pillar-num">02</div>
+      <h3>정품 필름·정량 시공</h3>
+      <p>정품 보증서 발급이 가능한 필름만 사용하며, 차량 특성과 운행 환경에 맞는 농도를 제안드립니다.</p>
+    </article>
+    <article class="pillar">
+      <div class="pillar-num">03</div>
+      <h3>명쾌한 1:1 상담</h3>
+      <p>불필요한 옵션 권유 없이, 고객님 차종과 예산에 딱 맞는 구성만 쉽고 정확하게 안내해 드립니다.</p>
+    </article>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="block" id="service">
+  <div class="section-head">
+    <h2>디테일이 다른 시공 과정</h2>
+    <p>전용 스튜디오 조명 아래에서 먼지 유입을 최소화하고, 쉐이빙·엣지 마감까지 정성껏 작업합니다.</p>
+  </div>
+  <div class="showcase">
+    <article class="show-card">
+      <img src="tinting.png" alt="프리미엄 윈도우 틴팅 시공" class="show-img">
+      <div class="show-body">
+        <h3>윈도우 틴팅 (10대 공식 취급 브랜드)</h3>
+        <p>주야간 시인성과 열차단율을 함께 고려해 전면·측후면 농도와 필름을 1:1로 추천해 드립니다.</p>
+      </div>
+    </article>
+    <article class="show-card">
+      <img src="inspection.png" alt="PPF 보호필름 및 정밀 검수" class="show-img">
+      <div class="show-body">
+        <h3>PPF · 블랙박스 · 보조배터리 · 코팅</h3>
+        <p>블랙박스·보조배터리·생활보호/부분 PPF·유리막코팅·가죽코팅까지 한 번에 진행합니다.</p>
+      </div>
+    </article>
+  </div>
+  <div class="brand-strip" aria-label="취급 썬팅 필름 브랜드">
+    <span class="brand-chip">버텍스 VERTEX</span>
+    <span class="brand-chip">브이쿨 V-KOOL</span>
+    <span class="brand-chip">레이노 RAYNO</span>
+    <span class="brand-chip">레인보우 RAINBOW</span>
+    <span class="brand-chip">솔라가드 LX</span>
+    <span class="brand-chip">글라스틴트 GLASS TINT</span>
+    <span class="brand-chip">하버캠프 HAVERKAMP</span>
+    <span class="brand-chip">후퍼옵틱 HUPER OPTIK</span>
+    <span class="brand-chip">아마테라스 AMATERAS</span>
+    <span class="brand-chip">블락포디 BLOCK FORD</span>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="block" id="package">
+  <div class="section-head">
+    <h2>시공 구성 안내</h2>
+    <p>현대·기아 신차패키지 기준 예시 구성입니다. 실제 취급 필름과 차종별 가격은 확정 후 반영됩니다.</p>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="시공 분류">
+    <button class="tab active" data-filter="all" role="tab">전체</button>
+    <button class="tab" data-filter="newcar" role="tab">신차패키지</button>
+    <button class="tab" data-filter="single" role="tab">단독 시공</button>
+  </div>
+
+  <div class="pkg-grid" id="pkgGrid">
+    <article class="pkg" data-cat="newcar">
+      <div class="pkg-top">
+        <h3>베이직 패키지</h3>
+        <span class="pkg-tag">예시 구성</span>
+      </div>
+      <ul class="pkg-list">
+        <li>정밀 신차검수 + 리포트</li>
+        <li>전·측후면 열차단 썬팅</li>
+        <li>생활보호 PPF 기본 (도어컵·엣지)</li>
+      </ul>
+      <div class="pkg-foot">
+        <span class="pkg-price">차종별 상담 안내</span>
+        <button class="pkg-link" data-pick="베이직 신차패키지">견적 문의 →</button>
+      </div>
+    </article>
+
+    <article class="pkg" data-cat="newcar">
+      <div class="pkg-top">
+        <h3>스탠다드 패키지</h3>
+        <span class="pkg-tag">추천 예시</span>
+      </div>
+      <ul class="pkg-list">
+        <li>정밀 신차검수 + 리포트</li>
+        <li>상위 등급 열차단 썬팅</li>
+        <li>블랙박스 설치</li>
+        <li>생활보호 PPF 4종</li>
+      </ul>
+      <div class="pkg-foot">
+        <span class="pkg-price">차종별 상담 안내</span>
+        <button class="pkg-link" data-pick="스탠다드 신차패키지">견적 문의 →</button>
+      </div>
+    </article>
+
+    <article class="pkg" data-cat="newcar">
+      <div class="pkg-top">
+        <h3>프리미엄 패키지</h3>
+        <span class="pkg-tag">예시 구성</span>
+      </div>
+      <ul class="pkg-list">
+        <li>정밀 신차검수 + 리포트</li>
+        <li>최상위 반사·비반사 썬팅</li>
+        <li>블랙박스 + 보조배터리</li>
+        <li>PPF 풀세트 · 유리막 코팅</li>
+      </ul>
+      <div class="pkg-foot">
+        <span class="pkg-price">차종별 상담 안내</span>
+        <button class="pkg-link" data-pick="프리미엄 신차패키지">견적 문의 →</button>
+      </div>
+    </article>
+
+    <article class="pkg" data-cat="single">
+      <div class="pkg-top">
+        <h3>블랙박스 · 보조배터리</h3>
+        <span class="pkg-tag">단독 시공</span>
+      </div>
+      <ul class="pkg-list">
+        <li>전·후방/4채널 블랙박스 깔끔 배선</li>
+        <li>보조배터리 · 흡음 마감 시공</li>
+      </ul>
+      <div class="pkg-foot">
+        <span class="pkg-price">제품별 상담 안내</span>
+        <button class="pkg-link" data-pick="블랙박스·보조배터리">견적 문의 →</button>
+      </div>
+    </article>
+
+    <article class="pkg" data-cat="single">
+      <div class="pkg-top">
+        <h3>유리막 · 가죽 코팅</h3>
+        <span class="pkg-tag">단독 시공</span>
+      </div>
+      <ul class="pkg-list">
+        <li>도장면 발수·방오 유리막 코팅</li>
+        <li>실내 시트 이염 방지 가죽 코팅</li>
+      </ul>
+      <div class="pkg-foot">
+        <span class="pkg-price">차종별 상담 안내</span>
+        <button class="pkg-link" data-pick="유리막·가죽 코팅">견적 문의 →</button>
+      </div>
+    </article>
+
+    <article class="pkg" data-cat="single">
+      <div class="pkg-top">
+        <h3>부분 PPF</h3>
+        <span class="pkg-tag">단독 시공</span>
+      </div>
+      <ul class="pkg-list">
+        <li>헤드라이트 · 사이드미러 · 주유구</li>
+        <li>B/C필러 하이그로시 보호</li>
+      </ul>
+      <div class="pkg-foot">
+        <span class="pkg-price">부위별 상담 안내</span>
+        <button class="pkg-link" data-pick="부분 PPF">견적 문의 →</button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="block" style="padding-top: 0;">
+  <div class="media-banner">
+    <div>
+      <h3>영상·사진으로 만나는 디테일러</h3>
+      <p>실제 시공 과정과 차종별 농도 비교를 한곳에서 확인하실 수 있습니다. 자세한 시공 후기는 네이버 플레이스에서 만나보세요.</p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <a href="https://naver.me/x52EIeWu" class="btn btn-ghost">네이버 플레이스</a>
+      <a href="#contact" class="btn btn-primary">시공 문의하기</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="block" id="location">
+  <div class="section-head">
+    <h2>오시는 길</h2>
+    <p>경기 용인시 기흥구 구성로 173 1층 103호</p>
+  </div>
+  <div class="loc-grid">
+    <div class="map-box">
+      <iframe src="https://www.google.com/maps?q=37.2918099,127.1275258&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="디테일러 위치 지도"></iframe>
+    </div>
+    <div class="info-box">
+      <div>
+        <div class="info-row">
+          <span class="info-label">주소</span>
+          <span class="info-val">경기 용인시 기흥구 구성로 173 1층 103호</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">찾아오시는 길</span>
+          <span class="info-val">(구)경찰대학교 사거리에서 청덕동 방향 50~100m 좌측</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">영업시간</span>
+          <span class="info-val">월~토 09:00 ~ 19:00 · 일요일 휴무<br>(12/25 성탄절 · 01/01 새해 첫날 휴무 안내)</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">전화 문의</span>
+          <span class="info-val"><a href="tel:0507-1359-4558" style="text-decoration:underline;text-underline-offset:4px;">0507-1359-4558</a></span>
+        </div>
+      </div>
+      <div class="info-links">
+        <a href="https://naver.me/x52EIeWu" class="btn btn-primary" style="flex:1;">네이버지도 열기</a>
+        <a href="https://maps.google.com/?cid=6481242539921868592" class="btn btn-ghost">구글지도</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="block" id="contact">
+  <div class="section-head">
+    <h2>간편 견적 문의</h2>
+    <p>차종과 희망 시공을 선택하시면 상담용 문구가 바로 정리됩니다. 아래 문구를 복사해 전화·문자로 편하게 문의해 주세요.</p>
+  </div>
+  <div class="form-card">
+    <form id="quoteForm" class="form-grid">
+      <label class="field">
+        차종 (예: 쏘렌토, 그랜저, EV3)
+        <input class="input" id="carModel" placeholder="차종을 입력해 주세요">
+      </label>
+      <label class="field">
+        출고 예정일 / 희망 시공일
+        <input class="input" id="targetDate" placeholder="예: 2027년 1월 중">
+      </label>
+      <label class="field">
+        희망 시공 항목
+        <select class="input" id="serviceSelect">
+          <option value="베이직 신차패키지">베이직 신차패키지</option>
+          <option value="스탠다드 신차패키지" selected>스탠다드 신차패키지</option>
+          <option value="프리미엄 신차패키지">프리미엄 신차패키지</option>
+          <option value="블랙박스·보조배터리">블랙박스 · 보조배터리</option>
+          <option value="유리막·가죽 코팅">유리막 · 가죽 코팅</option>
+          <option value="부분 PPF">부분 PPF</option>
+        </select>
+      </label>
+      <label class="field">
+        원하시는 농도 / 예산대
+        <input class="input" id="tintPref" placeholder="예: 전면 30% / 측후면 15%, 상담 후 결정">
+      </label>
+      <label class="field form-full">
+        추가 문의 사항
+        <textarea class="input" id="memo" placeholder="궁금한 점이나 원하시는 필름 브랜드를 적어 주세요."></textarea>
+      </label>
+      <div class="form-full" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px;">
+        <button type="submit" class="btn btn-primary">상담 문구 만들기</button>
+        <a href="tel:0507-1359-4558" class="btn btn-ghost">바로 전화하기</a>
+      </div>
+    </form>
+    <div class="form-result" id="formResult"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand" style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+    <img src="logo-detailer.png" alt="디테일러 로고" style="width:28px;height:28px;border-radius:6px;object-fit:cover;border:1px solid rgba(201,157,126,0.35);">
+    <span>디테일러 (D'tailor)</span>
+  </div>
+  <div>상호명: 디테일러 &nbsp;|&nbsp; 대표자: 김유미 &nbsp;|&nbsp; 사업자등록번호: 588-53-00544</div>
+  <div>주소: 경기 용인시 기흥구 구성로 173 1층 103호 &nbsp;|&nbsp; 연락처: 0507-1359-4558 &nbsp;|&nbsp; 이메일: constantan11@naver.com</div>
+  <div style="margin-top:8px;">Copyright ⓒ 2026 D'tailor. All rights reserved.</div>
+</footer>
+
+<button class="fab" id="fabBtn" type="button">상담하기</button>
+
+<div class="modal-back" id="modalBack" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modalTitle">디테일러 상담 연결</h3>
+      <button class="close-btn" id="closeModal" aria-label="닫기">×</button>
+    </div>
+    <div class="modal-actions">
+      <a href="tel:0507-1359-4558" class="primary-row"><span>전화 상담 연결</span><span>0507-1359-4558</span></a>
+      <a href="https://naver.me/x52EIeWu"><span>네이버 플레이스 · 리뷰 보기</span><span>→</span></a>
+      <a href="mailto:constantan11@naver.com"><span>이메일 문의</span><span>constantan11@naver.com</span></a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const menuBtn = document.getElementById("menuBtn");
+  const mobileMenu = document.getElementById("mobileMenu");
+  menuBtn.addEventListener("click", () => {
+    mobileMenu.classList.toggle("open");
+  });
+  mobileMenu.querySelectorAll("a").forEach((a) => {
+    a.addEventListener("click", () => mobileMenu.classList.remove("open"));
+  });
+
+  // Package filter tabs
+  const tabs = document.querySelectorAll(".tab");
+  const pkgs = document.querySelectorAll(".pkg");
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      tabs.forEach((t) => t.classList.remove("active"));
+      tab.classList.add("active");
+      const filter = tab.dataset.filter;
+      pkgs.forEach((pkg) => {
+        const show = filter === "all" || pkg.dataset.cat === filter;
+        pkg.classList.toggle("hidden", !show);
+      });
+    });
+  });
+
+  // Pick package -> jump to form
+  const serviceSelect = document.getElementById("serviceSelect");
+  document.querySelectorAll(".pkg-link").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const pick = btn.dataset.pick;
+      serviceSelect.value = pick;
+      document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+    });
+  });
+
+  // Quote summary preview
+  const quoteForm = document.getElementById("quoteForm");
+  const formResult = document.getElementById("formResult");
+  quoteForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const car = document.getElementById("carModel").value.trim() || "(미입력)";
+    const date = document.getElementById("targetDate").value.trim() || "(미입력)";
+    const service = serviceSelect.value;
+    const tint = document.getElementById("tintPref").value.trim() || "상담 후 결정";
+    const memo = document.getElementById("memo").value.trim();
+
+    let text = `[디테일러 시공 문의]\n• 차종: ${car}\n• 희망일: ${date}\n• 시공 항목: ${service}\n• 농도/예산: ${tint}`;
+    if (memo) text += `\n• 메모: ${memo}`;
+    text += `\n\n※ 전화 문의: 0507-1359-4558`;
+
+    formResult.textContent = text;
+    formResult.classList.add("show");
+  });
+
+  // Floating consult modal
+  const fabBtn = document.getElementById("fabBtn");
+  const modalBack = document.getElementById("modalBack");
+  const closeModal = document.getElementById("closeModal");
+  fabBtn.addEventListener("click", () => modalBack.classList.add("open"));
+  closeModal.addEventListener("click", () => modalBack.classList.remove("open"));
+  modalBack.addEventListener("click", (e) => {
+    if (e.target === modalBack) modalBack.classList.remove("open");
+  });
+</script>
+</body>
+</html>
