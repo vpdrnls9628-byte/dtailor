@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="naver-site-verification" content="78e499f9576470f8964425e25fa6f4478e1ff6c6" />
 <title>디테일러 (D'tailor) | 용인 기흥 썬팅 · 신차패키지 전문점</title>
+<meta name="naver-site-verification" content="78e499f9576470f8964425e25fa6f4478e1ff6c6" />
 <meta name="description" content="출고의 끝, 디테일의 시작. 경기 용인시 기흥구 프리미엄 신차검수·썬팅·신차패키지·PPF 전문점 디테일러(D'tailor) 공식 홈페이지. 전화 문의 0507-1359-4558">
 <meta property="og:type" content="website">
 <meta property="og:title" content="디테일러 (D'tailor) | 용인 기흥 썬팅 · 신차패키지">
@@ -18,33 +18,25 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-  /*
-    Concept options considered:
-    1. Matte-black automotive tinting bay under crisp linear white LED bars (glossy obsidian floor, cool aluminum silver, frosted glass).
-    2. An inspection clipboard sheet on brushed aluminum (pale paper, black ink grids, red pen marks).
-    3. A deep smoked-tint glass swatch book laid out horizontally in sunlight.
-
-    Chosen: #1 Matte-black & obsidian automotive studio bay — matches SHADE's dark high-end showroom feel and fits D'tailor (용인 기흥 썬팅·신차패키지 전문점).
-    Ground: #0B0C0E, Elevated surface: #14161A, Text: #F4F5F7 / #A1A7B3, Hairline: rgba(255,255,255,0.12), Accent: #DCE5EF.
-  */
-
   :root {
     --bg: #0B0C0E;
     --surface: #14161A;
     --surface-2: #1B1E24;
-    --line: rgba(255, 255, 255, 0.12);
+    --line: rgba(255, 255, 255, 0.11);
     --line-strong: rgba(255, 255, 255, 0.24);
     --ink: #F4F5F7;
     --muted: #A1A7B3;
+    --dim: #6E7480;
     --accent: #E2C5AE;
+    --accent-soft: rgba(226, 197, 174, 0.12);
     --accent-ink: #0B0C0E;
     --bronze: #C99D7E;
     --nav-h: 64px;
-    --radius: 12px;
-    --maxw: 1120px;
+    --radius: 14px;
+    --maxw: 1140px;
   }
 
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html {
     scroll-behavior: smooth;
     background: var(--bg);
@@ -58,40 +50,28 @@
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
-    padding-bottom: 24px;
+    padding-bottom: calc(80px + env(safe-area-inset-bottom));
   }
-
-  a { color: inherit; text-decoration: none; }
   img { display: block; max-width: 100%; }
-  button, input, select, textarea { font-family: inherit; }
-
-  .display-en {
-    font-family: "Barlow Condensed", "Pretendard", sans-serif;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-  }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
 
   /* Header */
-  .header {
-    position: fixed;
+  .site-header {
+    position: sticky;
     top: 0;
-    left: 0;
-    right: 0;
+    z-index: 60;
     height: var(--nav-h);
-    padding: 0 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    z-index: 50;
-    background: rgba(11, 12, 14, 0.72);
+    background: rgba(11, 12, 14, 0.82);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid var(--line);
   }
   .header-inner {
-    width: 100%;
     max-width: var(--maxw);
+    height: 100%;
     margin: 0 auto;
+    padding: 0 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -101,97 +81,105 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    white-space: nowrap;
+    min-height: 44px;
   }
-  .brand-logo {
-    width: 34px;
-    height: 34px;
-    border-radius: 8px;
-    object-fit: cover;
-    border: 1px solid rgba(201, 157, 126, 0.35);
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    border: 1px solid rgba(226, 197, 174, 0.35);
+    padding: 3px;
+    background: #14161A;
   }
-  .brand-en {
+  .brand-word {
     font-family: "Barlow Condensed", "Pretendard", sans-serif;
-    font-size: 26px;
-    font-weight: 600;
-    letter-spacing: 0.22em;
-    color: var(--ink);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
     line-height: 1;
   }
   .brand-ko {
     font-size: 12px;
     color: var(--muted);
-    letter-spacing: 0.04em;
+    letter-spacing: 0.02em;
   }
-
-  .nav {
-    display: none;
+  .nav-links {
+    display: flex;
     align-items: center;
     gap: 28px;
   }
-  .nav a {
+  .nav-links a {
     font-family: "Barlow Condensed", "Pretendard", sans-serif;
-    font-size: 14px;
+    font-size: 15px;
+    font-weight: 600;
     letter-spacing: 0.14em;
-    color: rgba(244, 245, 247, 0.8);
-    transition: color 0.18s ease;
-    padding: 10px 0;
+    color: rgba(244, 245, 247, 0.78);
+    padding: 10px 2px;
+    position: relative;
+    transition: color 0.2s;
   }
-  .nav a:hover { color: #FFFFFF; }
-
-  .menu-btn {
-    width: 44px;
-    height: 44px;
-    display: grid;
-    place-items: center;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.04);
+  .nav-links a:hover, .nav-links a.active {
     color: var(--ink);
-    cursor: pointer;
-    font-size: 18px;
   }
-
-  .mobile-menu {
-    display: none;
-    position: fixed;
-    top: var(--nav-h);
+  .nav-links a::after {
+    content: "";
+    position: absolute;
     left: 0;
     right: 0;
-    background: rgba(14, 16, 20, 0.98);
+    bottom: 4px;
+    height: 1.5px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transition: transform 0.22s ease;
+  }
+  .nav-links a:hover::after, .nav-links a.active::after {
+    transform: scaleX(1);
+  }
+  .menu-btn {
+    display: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.03);
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+  .mobile-menu {
+    display: none;
+    background: rgba(11, 12, 14, 0.98);
     border-bottom: 1px solid var(--line);
-    padding: 12px 20px 20px;
-    z-index: 49;
+    padding: 12px 20px 18px;
   }
   .mobile-menu.open { display: block; }
   .mobile-menu a {
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    padding: 14px 4px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    align-items: center;
+    min-height: 48px;
+    padding: 10px 4px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
     font-size: 15px;
-    color: var(--ink);
+    font-weight: 500;
   }
-  .mobile-menu a span {
-    color: var(--muted);
-    font-size: 12px;
-  }
-
-  @media (min-width: 820px) {
-    .nav { display: flex; }
-    .menu-btn { display: none; }
-    .mobile-menu { display: none !important; }
+  .mobile-menu a:last-child { border-bottom: none; }
+  .mobile-menu span {
+    font-family: "Barlow Condensed", sans-serif;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    font-size: 13px;
   }
 
   /* Hero */
   .hero {
     position: relative;
-    min-height: 92svh;
+    min-height: min(82vh, 680px);
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: calc(var(--nav-h) + 40px) 22px 64px;
+    text-align: center;
+    padding: 88px 20px 72px;
     overflow: hidden;
   }
   .hero-bg {
@@ -201,46 +189,46 @@
     height: 100%;
     object-fit: cover;
     object-position: center;
-    filter: brightness(0.58) contrast(1.06);
+    filter: brightness(0.45) contrast(1.06);
+    transform: scale(1.02);
   }
-  .hero-shade {
+  .hero::after {
+    content: "";
     position: absolute;
     inset: 0;
-    background:
-      radial-gradient(circle at 50% 42%, rgba(11, 12, 14, 0.16) 0%, rgba(11, 12, 14, 0.72) 74%, #0B0C0E 100%),
-      linear-gradient(180deg, rgba(11, 12, 14, 0.55) 0%, rgba(11, 12, 14, 0.15) 45%, #0B0C0E 100%);
+    background: radial-gradient(circle at 50% 45%, rgba(11,12,14,0.18) 0%, rgba(11,12,14,0.88) 78%, var(--bg) 100%);
   }
-  .hero-inner {
+  .hero-content {
     position: relative;
     z-index: 2;
-    max-width: 760px;
-    text-align: center;
+    max-width: 720px;
   }
-  .hero-note {
-    display: inline-block;
-    padding: 6px 14px;
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
     border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    background: rgba(11, 12, 14, 0.5);
-    font-size: 13px;
-    color: rgba(244, 245, 247, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(11, 12, 14, 0.55);
+    color: var(--ink);
+    font-size: 12px;
+    letter-spacing: 0.04em;
     margin-bottom: 22px;
   }
   .hero h1 {
     margin: 0 0 18px;
-    font-size: clamp(34px, 7.2vw, 62px);
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    line-height: 1.18;
-    color: #FFFFFF;
-    word-break: keep-all;
+    font-size: clamp(38px, 7vw, 68px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
   }
   .hero p {
-    margin: 0 auto 34px;
+    margin: 0 auto 30px;
     max-width: 520px;
-    font-size: clamp(15px, 2.2vw, 18px);
-    color: rgba(244, 245, 247, 0.82);
-    word-break: keep-all;
+    color: rgba(244, 245, 247, 0.8);
+    font-size: clamp(14px, 2.2vw, 17px);
+    line-height: 1.7;
   }
   .hero-actions {
     display: flex;
@@ -249,320 +237,463 @@
     gap: 12px;
   }
   .btn {
-    min-height: 48px;
-    padding: 0 24px;
-    border-radius: 999px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    border: 1px solid transparent;
-    transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease;
+    min-height: 48px;
+    padding: 0 24px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    transition: transform 0.16s, background 0.2s, border-color 0.2s;
   }
-  .btn:active { transform: scale(0.98); }
+  .btn:active { transform: scale(0.97); }
   .btn-primary {
     background: var(--accent);
     color: var(--accent-ink);
   }
-  .btn-primary:hover { background: #FFFFFF; }
+  .btn-primary:hover { background: #EDD5C2; }
   .btn-ghost {
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.28);
-    color: #FFFFFF;
+    border: 1px solid var(--line-strong);
+    background: rgba(20, 22, 26, 0.72);
+    color: var(--ink);
   }
-  .btn-ghost:hover {
-    background: rgba(255, 255, 255, 0.16);
-    border-color: rgba(255, 255, 255, 0.45);
-  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
 
   /* Sections */
-  section.block {
-    padding: 72px 20px;
+  section {
+    padding: 84px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .container {
     max-width: var(--maxw);
     margin: 0 auto;
+    min-width: 0;
   }
   .section-head {
-    margin-bottom: 32px;
+    margin-bottom: 36px;
+  }
+  .section-head.center {
+    text-align: center;
   }
   .section-head h2 {
     margin: 0 0 10px;
-    font-size: clamp(26px, 4vw, 38px);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.25;
-    word-break: keep-all;
+    font-size: clamp(26px, 4.4vw, 38px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
   }
   .section-head p {
     margin: 0;
     color: var(--muted);
     font-size: 15px;
-    max-width: 600px;
-    word-break: keep-all;
   }
-  .divider {
-    max-width: var(--maxw);
+  .section-head.center p {
     margin: 0 auto;
-    height: 1px;
-    background: var(--line);
+    max-width: 560px;
   }
 
-  /* Brand Pillars */
-  .pillars {
+  /* D·T·A·I·L Interactive Showcase (SHADE style) */
+  .pkg-stage {
+    position: relative;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(226, 197, 174, 0.09) 0%, rgba(20, 22, 26, 0.6) 55%, #0D0E11 100%);
+    padding: 38px 18px 28px;
+    margin-bottom: 22px;
+    overflow: hidden;
+  }
+  .pkg-hint {
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0 0 22px;
+  }
+  .letter-row {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    align-items: center;
+  }
+  .letter-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 4px 14px;
+    border-radius: 14px;
+    border: 1px solid transparent;
+    min-height: 112px;
+    transition: transform 0.18s ease, border-color 0.2s, background 0.2s;
+  }
+  .letter-btn:active { transform: scale(0.96); }
+  .letter-btn .glyph {
+    font-family: "Barlow Condensed", "Pretendard", sans-serif;
+    font-size: clamp(46px, 9.5vw, 108px);
+    font-weight: 700;
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    background: linear-gradient(180deg, #FFFFFF 0%, #C8CDD5 52%, #7D838E 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    opacity: 0.42;
+    transition: opacity 0.22s, filter 0.22s, transform 0.22s;
+  }
+  .letter-btn .eng {
+    margin-top: 10px;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: clamp(12px, 1.5vw, 15px);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+  .letter-btn .kor {
+    font-size: 11px;
+    color: var(--dim);
+    margin-top: 2px;
+  }
+  .letter-btn:hover .glyph {
+    opacity: 0.78;
+  }
+  .letter-btn.active {
+    border-color: rgba(226, 197, 174, 0.35);
+    background: rgba(226, 197, 174, 0.05);
+  }
+  .letter-btn.active .glyph {
+    opacity: 1;
+    background: linear-gradient(180deg, #FFF7EE 0%, #E2C5AE 58%, #B88B68 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 8px 22px rgba(226, 197, 174, 0.22));
+    transform: translateY(-2px);
+  }
+  .letter-btn.active .eng { color: var(--accent); }
+  .letter-btn.active .kor { color: var(--ink); }
+
+  /* Package Detail Card */
+  .pkg-detail {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 24px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+    animation: fadeUp 0.28s ease;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .pkg-visual {
+    position: relative;
+    min-height: 300px;
+    background: #0E1013;
+    overflow: hidden;
+  }
+  .pkg-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .pkg-visual::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 45%, rgba(11,12,14,0.88) 100%);
+  }
+  .pkg-visual-cap {
+    position: absolute;
+    left: 22px;
+    right: 22px;
+    bottom: 20px;
+    z-index: 2;
+  }
+  .pkg-tier-tag {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(226, 197, 174, 0.45);
+    background: rgba(11, 12, 14, 0.65);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .pkg-visual-cap h3 {
+    margin: 0 0 4px;
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .pkg-visual-cap p {
+    margin: 0;
+    font-size: 14px;
+    color: rgba(244, 245, 247, 0.8);
+  }
+  .pkg-body {
+    padding: 28px 26px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .detail-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .detail-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .detail-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .detail-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .detail-price {
+    font-size: 13px;
+    color: var(--muted);
+    white-space: nowrap;
+    text-align: right;
+    padding-top: 2px;
+  }
+  .pkg-summary {
+    border-radius: 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    padding: 16px 18px;
+  }
+  .sum-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .sum-label { font-size: 13px; color: var(--muted); }
+  .sum-val { font-size: 18px; font-weight: 800; color: var(--accent); }
+  .sum-note {
+    margin: 10px 0 0;
+    font-size: 12px;
+    color: var(--dim);
+    line-height: 1.55;
+  }
+  .pkg-cta {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .pkg-cta .btn { flex: 1; min-width: 150px; }
+
+  /* LINE UP — Monochrome Museum Grid with Slender White Labels */
+  .logo-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 14px;
   }
-  @media (min-width: 760px) {
-    .pillars { grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  }
-  .pillar {
+  .logo-card {
     background: var(--surface);
-    border: 1px solid var(--line);
+    border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: var(--radius);
-    padding: 26px 24px;
-  }
-  .pillar-num {
-    font-family: "Barlow Condensed", sans-serif;
-    font-size: 20px;
-    letter-spacing: 0.1em;
-    color: var(--muted);
-    margin-bottom: 12px;
-  }
-  .pillar h3 {
-    margin: 0 0 8px;
-    font-size: 19px;
-    font-weight: 600;
-  }
-  .pillar p {
-    margin: 0;
-    color: var(--muted);
-    font-size: 14.5px;
-    word-break: keep-all;
-  }
-
-  .brand-strip {
+    padding: 20px 16px 14px;
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 22px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    transition: border-color 0.2s, background 0.2s, transform 0.18s;
   }
-  .brand-chip {
-    padding: 8px 14px;
-    border-radius: 999px;
-    border: 1px solid var(--line);
-    background: var(--surface);
-    color: var(--ink);
-    font-size: 13px;
-    font-weight: 500;
+  .logo-card:hover {
+    border-color: rgba(226, 197, 174, 0.35);
+    background: #191C22;
+    transform: translateY(-2px);
+  }
+  .logo-mark-box {
+    width: 100%;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .logo-card img {
+    max-width: 86%;
+    max-height: 44px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    opacity: 0.96;
+  }
+  .logo-label {
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    color: rgba(244, 245, 247, 0.88);
+    line-height: 1.2;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .vk-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  }
+  .vk-badge img {
+    height: 20px;
+    width: auto;
+    object-fit: contain;
+    opacity: 0.95;
+  }
+  .vk-badge span {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--muted);
     letter-spacing: 0.02em;
   }
 
-  /* Showcase */
-  .showcase {
+  /* Chemical / Coating Showcase */
+  .coating-panel {
+    margin-top: 32px;
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-  @media (min-width: 760px) {
-    .showcase { grid-template-columns: 1fr 1fr; gap: 22px; }
-  }
-  .show-card {
+    grid-template-columns: 1.05fr 1fr;
+    gap: 24px;
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: var(--radius);
+    border-radius: 18px;
     overflow: hidden;
   }
-  .show-img {
-    aspect-ratio: 16 / 10;
+  .coating-photo {
+    min-height: 260px;
+    overflow: hidden;
+    background: #0B0C0E;
+  }
+  .coating-photo img {
     width: 100%;
+    height: 100%;
     object-fit: cover;
   }
-  .show-body {
-    padding: 22px 24px 24px;
-  }
-  .show-body h3 {
-    margin: 0 0 8px;
-    font-size: 20px;
-    font-weight: 600;
-  }
-  .show-body p {
-    margin: 0;
-    color: var(--muted);
-    font-size: 14.5px;
-    word-break: keep-all;
-  }
-
-  /* Packages */
-  .tabs {
+  .coating-copy {
+    padding: 30px 26px;
     display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-bottom: 22px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
   }
-  .tab {
-    min-height: 44px;
-    padding: 0 18px;
-    border-radius: 999px;
-    border: 1px solid var(--line);
-    background: transparent;
-    color: var(--muted);
+  .coating-copy h3 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .coating-copy > p {
+    margin: 0;
     font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.16s ease;
+    color: var(--muted);
   }
-  .tab.active {
-    background: var(--accent);
-    color: var(--accent-ink);
-    border-color: var(--accent);
-    font-weight: 600;
+  .chem-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
   }
+  .chem-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 16px;
+    border-radius: 11px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--surface-2);
+    gap: 12px;
+  }
+  .chem-cat { font-size: 13px; color: var(--muted); }
+  .chem-name { font-size: 15px; font-weight: 700; color: var(--ink); }
 
-  .pkg-grid {
+  .pending-strip {
+    margin-top: 16px;
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
   }
-  @media (min-width: 760px) {
-    .pkg-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  }
-  .pkg {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 26px 24px;
+  .pending-card {
+    background: rgba(20, 22, 26, 0.7);
+    border: 1px dashed rgba(255, 255, 255, 0.16);
+    border-radius: 14px;
+    padding: 18px 20px;
     display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .pkg.hidden { display: none; }
-  .pkg-top {
-    display: flex;
-    align-items: baseline;
     justify-content: space-between;
+    align-items: center;
     gap: 12px;
   }
-  .pkg h3 {
-    margin: 0;
-    font-size: 20px;
-    font-weight: 700;
-  }
-  .pkg-tag {
-    font-size: 12px;
-    color: var(--muted);
-    white-space: nowrap;
-  }
-  .pkg-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    color: #D2D6DE;
-    font-size: 14.5px;
-    flex: 1;
-  }
-  .pkg-list li {
-    padding-left: 14px;
-    position: relative;
-  }
-  .pkg-list li::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 10px;
-    width: 5px;
-    height: 1px;
-    background: var(--muted);
-  }
-  .pkg-foot {
-    padding-top: 14px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .pkg-price {
-    font-size: 14px;
-    color: var(--muted);
-  }
-  .pkg-link {
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--accent);
-    background: none;
-    border: none;
-    padding: 0 4px;
-    cursor: pointer;
-  }
-
-  /* Media Banner */
-  .media-banner {
-    background: linear-gradient(135deg, #161920 0%, #0E1014 100%);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 36px 26px;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    align-items: flex-start;
-  }
-  @media (min-width: 760px) {
-    .media-banner {
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
-      padding: 44px 40px;
-    }
-  }
-  .media-banner h3 {
-    margin: 0 0 8px;
-    font-size: clamp(22px, 3.2vw, 28px);
-    font-weight: 700;
-  }
-  .media-banner p {
-    margin: 0;
-    color: var(--muted);
-    font-size: 15px;
-    max-width: 540px;
-    word-break: keep-all;
-  }
+  .pending-title { font-size: 15px; font-weight: 700; }
+  .pending-state { font-size: 12px; color: var(--accent); white-space: nowrap; }
 
   /* Location */
   .loc-grid {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 20px;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 22px;
   }
-  @media (min-width: 820px) {
-    .loc-grid { grid-template-columns: 1.2fr 0.8fr; align-items: stretch; }
-  }
-  .map-box {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
+  .map-frame {
+    border-radius: 16px;
     overflow: hidden;
-    min-height: 280px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    min-height: 320px;
   }
-  .map-box iframe {
+  .map-frame iframe {
     width: 100%;
     height: 100%;
-    min-height: 280px;
+    min-height: 320px;
     border: 0;
-    display: block;
+    filter: grayscale(0.25) contrast(1.05);
   }
-  .info-box {
+  .map-placeholder {
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background:
+      radial-gradient(circle at 50% 42%, rgba(226,197,174,0.12), transparent 55%),
+      linear-gradient(135deg, #13151A, #0E1014);
+    min-height: 260px;
+    padding: 36px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 8px;
+  }
+  .map-pin-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 8px rgba(226,197,174,0.18), 0 0 0 18px rgba(226,197,174,0.06);
+    margin-bottom: 10px;
+  }
+  .map-ph-title { font-size: 17px; font-weight: 700; }
+  .map-ph-sub { font-size: 14px; color: var(--muted); }
+  .map-ph-note { font-size: 12px; color: var(--dim); margin-top: 8px; }
+  .loc-info {
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: var(--radius);
+    border-radius: 16px;
     padding: 26px 24px;
     display: flex;
     flex-direction: column;
@@ -570,599 +701,785 @@
     gap: 20px;
   }
   .info-row {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
     padding-bottom: 14px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
   .info-row:last-child { border-bottom: none; padding-bottom: 0; }
-  .info-label {
-    font-size: 12.5px;
-    color: var(--muted);
-  }
-  .info-val {
-    font-size: 15.5px;
-    color: var(--ink);
-    word-break: keep-all;
-  }
-  .info-links {
+  .info-label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .info-val { font-size: 15px; font-weight: 600; color: var(--ink); }
+  .loc-btns {
     display: flex;
-    flex-wrap: wrap;
     gap: 10px;
+    flex-wrap: wrap;
   }
+  .loc-btns .btn { flex: 1; min-width: 130px; }
 
-  /* Contact form */
-  .form-card {
+  /* Reservation Form */
+  .res-card {
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 28px 24px;
+    border-radius: 18px;
+    padding: 32px 28px;
+    max-width: 820px;
+    margin: 0 auto;
   }
+  .consent-box {
+    margin-bottom: 22px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface-2);
+    padding: 14px 16px;
+  }
+  .consent-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .check-line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    min-height: 36px;
+  }
+  .check-line input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  .consent-more {
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: underline;
+    min-height: 32px;
+    padding: 0 4px;
+  }
+  .consent-detail {
+    display: none;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .consent-detail.open { display: block; }
+
   .form-grid {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 14px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
   }
-  @media (min-width: 720px) {
-    .form-grid { grid-template-columns: 1fr 1fr; }
-    .form-full { grid-column: 1 / -1; }
-  }
-  label.field {
+  .field {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    font-size: 13.5px;
-    color: var(--muted);
+    gap: 7px;
   }
-  .input {
+  .field.full { grid-column: 1 / -1; }
+  .field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(244, 245, 247, 0.88);
+  }
+  .field input, .field textarea {
     width: 100%;
     min-height: 48px;
-    border-radius: 10px;
-    border: 1px solid var(--line-strong);
-    background: var(--bg);
+    border-radius: 11px;
+    border: 1px solid var(--line);
+    background: #0F1115;
     color: var(--ink);
-    padding: 0 14px;
+    font: inherit;
     font-size: 15px;
-    outline: none;
-  }
-  .input:focus { border-color: var(--accent); }
-  textarea.input {
-    min-height: 100px;
     padding: 12px 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .field textarea {
+    min-height: 96px;
     resize: vertical;
   }
-  .form-result {
+  .field input:focus, .field textarea:focus {
+    border-color: var(--accent);
+  }
+  .chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .svc-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 0 15px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: #0F1115;
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(244, 245, 247, 0.82);
+    cursor: pointer;
+    user-select: none;
+    transition: border-color 0.18s, background 0.18s, color 0.18s;
+  }
+  .svc-chip input { display: none; }
+  .svc-chip.selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .form-actions {
+    margin-top: 22px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .form-actions .btn-primary { flex: 1.4; min-width: 190px; }
+  .form-actions .btn-ghost { flex: 0.8; min-width: 150px; }
+  .form-msg {
     display: none;
     margin-top: 18px;
+    border-radius: 12px;
     padding: 16px;
-    border-radius: 10px;
-    background: var(--surface-2);
-    border: 1px solid var(--line-strong);
-    font-size: 14.5px;
-    color: var(--ink);
-    white-space: pre-wrap;
+    font-size: 14px;
+    line-height: 1.6;
+    border: 1px solid rgba(226,197,174,0.35);
+    background: rgba(226,197,174,0.08);
   }
-  .form-result.show { display: block; }
+  .form-msg.show { display: block; }
+  .form-msg pre {
+    margin: 10px 0 10px;
+    white-space: pre-wrap;
+    user-select: text;
+    -webkit-user-select: text;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--ink);
+    background: rgba(11,12,14,0.65);
+    padding: 12px;
+    border-radius: 8px;
+  }
+  .copy-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 8px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
+  }
 
   /* Footer */
   footer {
-    max-width: var(--maxw);
-    margin: 0 auto;
-    padding: 40px 20px calc(92px + env(safe-area-inset-bottom));
     border-top: 1px solid var(--line);
-    color: var(--muted);
-    font-size: 13px;
+    padding: 36px 20px 28px;
+    text-align: center;
+    color: var(--dim);
+    font-size: 12px;
     line-height: 1.8;
   }
   .footer-brand {
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 20px;
+    font-weight: 700;
     color: var(--ink);
-    font-weight: 600;
-    font-size: 14px;
-    margin-bottom: 8px;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
   }
 
-  /* Floating chat button (SHADE-inspired) */
+  /* Floating CTA */
   .fab {
     position: fixed;
-    right: 20px;
-    bottom: calc(20px + env(safe-area-inset-bottom));
-    height: 54px;
+    right: 18px;
+    bottom: calc(18px + env(safe-area-inset-bottom));
+    z-index: 50;
+    min-height: 48px;
     padding: 0 20px;
     border-radius: 999px;
     background: var(--accent);
     color: var(--accent-ink);
-    border: none;
-    font-size: 14.5px;
-    font-weight: 700;
+    font-size: 14px;
+    font-weight: 800;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-    cursor: pointer;
-    z-index: 60;
-  }
-  .fab:active { transform: scale(0.97); }
-
-  /* Sheet modal */
-  .modal-back {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.68);
-    z-index: 80;
-    align-items: flex-end;
     justify-content: center;
-    padding: 16px;
-  }
-  .modal-back.open { display: flex; }
-  @media (min-width: 640px) {
-    .modal-back { align-items: center; }
-  }
-  .modal {
-    width: 100%;
-    max-width: 420px;
-    background: var(--surface);
-    border: 1px solid var(--line-strong);
-    border-radius: 16px;
-    padding: 24px 22px calc(22px + env(safe-area-inset-bottom));
-  }
-  .modal-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 16px;
-  }
-  .modal-head h3 {
-    margin: 0;
-    font-size: 18px;
-  }
-  .close-btn {
-    width: 44px;
-    height: 44px;
-    border-radius: 10px;
-    border: 1px solid var(--line);
-    background: transparent;
-    color: var(--ink);
-    font-size: 18px;
-    cursor: pointer;
-  }
-  .modal-actions {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .modal-actions a {
-    min-height: 48px;
-    padding: 0 16px;
-    border-radius: 10px;
-    border: 1px solid var(--line);
-    background: var(--surface-2);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 15px;
-    color: var(--ink);
-  }
-  .modal-actions a.primary-row {
-    background: var(--accent);
-    color: var(--accent-ink);
-    border-color: var(--accent);
-    font-weight: 600;
   }
 
-  .preview-banner {
-    background: #1B2028;
-    border-bottom: 1px solid var(--line);
-    color: #CBD3DF;
-    font-size: 12.5px;
-    text-align: center;
-    padding: 8px 16px;
-    margin-top: var(--nav-h);
+  /* Responsive */
+  @media (max-width: 960px) {
+    .pkg-detail, .coating-panel, .loc-grid { grid-template-columns: 1fr; }
+    .pkg-visual { min-height: 240px; max-height: 320px; }
+    .logo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (max-width: 720px) {
+    .nav-links { display: none; }
+    .menu-btn { display: inline-flex; }
+    section { padding: 62px 16px; }
+    .hero { min-height: 70vh; padding: 72px 18px 60px; }
+    .pkg-stage { padding: 26px 10px 20px; }
+    .letter-btn { min-height: 84px; padding: 10px 2px; }
+    .letter-btn .kor { display: none; }
+    .logo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .logo-card { padding: 18px 12px 12px; gap: 10px; }
+    .logo-mark-box { height: 42px; }
+    .logo-card img { max-height: 38px; }
+    .pending-strip, .form-grid { grid-template-columns: 1fr; }
+    .res-card { padding: 22px 18px; }
+    .pkg-body, .coating-copy { padding: 22px 18px; }
   }
 </style>
 </head>
 <body>
 
-<header class="header">
+<header class="site-header">
   <div class="header-inner">
     <a href="#top" class="brand">
-      <img src="logo-detailer.png" alt="디테일러 로고" class="brand-logo">
-      <span class="brand-en" style="text-transform:none;letter-spacing:0.12em;">D'tailor</span>
+      <img src="Dtailor-symbol.svg" alt="D'tailor" class="brand-mark">
+      <span class="brand-word">D'tailor</span>
       <span class="brand-ko">디테일러</span>
     </a>
-    <nav class="nav" aria-label="주요 메뉴">
-      <a href="#brand">BRAND</a>
-      <a href="#service">SERVICE</a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="#lineup">LINE UP</a>
       <a href="#package">PACKAGE</a>
       <a href="#location">LOCATION</a>
-      <a href="#contact">CONSULT</a>
+      <a href="#reservation">RESERVATION</a>
     </nav>
-    <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기">☰</button>
+    <button type="button" class="menu-btn" id="menuBtn" aria-label="메뉴 열기">☰</button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#lineup">취급 라인업 <span>LINE UP</span></a>
+    <a href="#package">D·T·A·I·L 패키지 <span>PACKAGE</span></a>
+    <a href="#location">오시는 길 <span>LOCATION</span></a>
+    <a href="#reservation">예약 · 견적 문의 <span>RESERVATION</span></a>
   </div>
 </header>
 
-<div class="mobile-menu" id="mobileMenu">
-  <a href="#brand">브랜드 철학 <span>BRAND</span></a>
-  <a href="#service">시공 안내 <span>SERVICE</span></a>
-  <a href="#package">신차패키지 <span>PACKAGE</span></a>
-  <a href="#location">오시는 길 <span>LOCATION</span></a>
-  <a href="#contact">간편 견적 문의 <span>CONSULT</span></a>
-</div>
-
-<section class="hero" id="top">
-  <img src="hero.png" alt="디테일러 시공 스튜디오" class="hero-bg">
-  <div class="hero-shade"></div>
-  <div class="hero-inner">
-    <div class="hero-note">용인 기흥 · 현대 / 기아 신차패키지 &amp; 썬팅</div>
-    <h1>출고의 끝,<br>디테일의 시작</h1>
-    <p>진실성 있는 시공, 명쾌한 상담.<br>출고부터 인도까지 디테일러가 당신의 설렘과 함께합니다.</p>
-    <div class="hero-actions">
-      <a href="#contact" class="btn btn-primary">빠른 시공 상담</a>
-      <a href="#package" class="btn btn-ghost">신차패키지 보기</a>
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" style="border-top:none;">
+    <img src="hero.png" alt="디테일러 시공 스튜디오" class="hero-bg">
+    <div class="hero-content">
+      <div class="hero-badge">용인 기흥 · 현대 / 기아 신차패키지 &amp; 썬팅</div>
+      <h1>출고의 끝,<br>디테일의 시작</h1>
+      <p>진실성 있는 시공, 명쾌한 상담.<br>출고부터 인도까지 디테일러가 당신의 설렘과 함께합니다.</p>
+      <div class="hero-actions">
+        <a href="#package" class="btn btn-primary">D·T·A·I·L 패키지 보기</a>
+        <a href="#reservation" class="btn btn-ghost">간편 예약하기</a>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<div class="divider"></div>
-
-<section class="block" id="brand">
-  <div class="section-head">
-    <h2>정직하게, 꼼꼼하게, 기본부터</h2>
-    <p>차량을 맡기시는 순간부터 출고되는 날까지, 눈으로 보이지 않는 디테일까지 놓치지 않습니다.</p>
-  </div>
-  <div class="pillars">
-    <article class="pillar">
-      <div class="pillar-num">01</div>
-      <h3>정밀 신차검수</h3>
-      <p>도장·단차·유리·실내 내장재까지 체크리스트 기반으로 꼼꼼히 확인하고 사진으로 공유드립니다.</p>
-    </article>
-    <article class="pillar">
-      <div class="pillar-num">02</div>
-      <h3>정품 필름·정량 시공</h3>
-      <p>정품 보증서 발급이 가능한 필름만 사용하며, 차량 특성과 운행 환경에 맞는 농도를 제안드립니다.</p>
-    </article>
-    <article class="pillar">
-      <div class="pillar-num">03</div>
-      <h3>명쾌한 1:1 상담</h3>
-      <p>불필요한 옵션 권유 없이, 고객님 차종과 예산에 딱 맞는 구성만 쉽고 정확하게 안내해 드립니다.</p>
-    </article>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<section class="block" id="service">
-  <div class="section-head">
-    <h2>디테일이 다른 시공 과정</h2>
-    <p>전용 스튜디오 조명 아래에서 먼지 유입을 최소화하고, 쉐이빙·엣지 마감까지 정성껏 작업합니다.</p>
-  </div>
-  <div class="showcase">
-    <article class="show-card">
-      <img src="tinting.png" alt="프리미엄 윈도우 틴팅 시공" class="show-img">
-      <div class="show-body">
-        <h3>윈도우 틴팅 (10대 공식 취급 브랜드)</h3>
-        <p>주야간 시인성과 열차단율을 함께 고려해 전면·측후면 농도와 필름을 1:1로 추천해 드립니다.</p>
+  <!-- PACKAGE: D·T·A·I·L -->
+  <section id="package">
+    <div class="container">
+      <div class="section-head center">
+        <h2>다섯 패키지로 만나는 디테일</h2>
+        <p>원하는 글자를 누르시면 상세 구성을 확인하실 수 있습니다. D가 최상위 풀패키지입니다.</p>
       </div>
-    </article>
-    <article class="show-card">
-      <img src="inspection.png" alt="PPF 보호필름 및 정밀 검수" class="show-img">
-      <div class="show-body">
-        <h3>PPF · 블랙박스 · 보조배터리 · 코팅</h3>
-        <p>블랙박스·보조배터리·생활보호/부분 PPF·유리막코팅·가죽코팅까지 한 번에 진행합니다.</p>
-      </div>
-    </article>
-  </div>
-  <div class="brand-strip" aria-label="취급 썬팅 필름 브랜드">
-    <span class="brand-chip">버텍스 VERTEX</span>
-    <span class="brand-chip">브이쿨 V-KOOL</span>
-    <span class="brand-chip">레이노 RAYNO</span>
-    <span class="brand-chip">레인보우 RAINBOW</span>
-    <span class="brand-chip">솔라가드 LX</span>
-    <span class="brand-chip">글라스틴트 GLASS TINT</span>
-    <span class="brand-chip">하버캠프 HAVERKAMP</span>
-    <span class="brand-chip">후퍼옵틱 HUPER OPTIK</span>
-    <span class="brand-chip">아마테라스 AMATERAS</span>
-    <span class="brand-chip">블락포디 BLOCK FORD</span>
-  </div>
-</section>
 
-<div class="divider"></div>
-
-<section class="block" id="package">
-  <div class="section-head">
-    <h2>시공 구성 안내</h2>
-    <p>현대·기아 신차패키지 기준 예시 구성입니다. 실제 취급 필름과 차종별 가격은 확정 후 반영됩니다.</p>
-  </div>
-
-  <div class="tabs" role="tablist" aria-label="시공 분류">
-    <button class="tab active" data-filter="all" role="tab">전체</button>
-    <button class="tab" data-filter="newcar" role="tab">신차패키지</button>
-    <button class="tab" data-filter="single" role="tab">단독 시공</button>
-  </div>
-
-  <div class="pkg-grid" id="pkgGrid">
-    <article class="pkg" data-cat="newcar">
-      <div class="pkg-top">
-        <h3>베이직 패키지</h3>
-        <span class="pkg-tag">예시 구성</span>
-      </div>
-      <ul class="pkg-list">
-        <li>정밀 신차검수 + 리포트</li>
-        <li>전·측후면 열차단 썬팅</li>
-        <li>생활보호 PPF 기본 (도어컵·엣지)</li>
-      </ul>
-      <div class="pkg-foot">
-        <span class="pkg-price">차종별 상담 안내</span>
-        <button class="pkg-link" data-pick="베이직 신차패키지">견적 문의 →</button>
-      </div>
-    </article>
-
-    <article class="pkg" data-cat="newcar">
-      <div class="pkg-top">
-        <h3>스탠다드 패키지</h3>
-        <span class="pkg-tag">추천 예시</span>
-      </div>
-      <ul class="pkg-list">
-        <li>정밀 신차검수 + 리포트</li>
-        <li>상위 등급 열차단 썬팅</li>
-        <li>블랙박스 설치</li>
-        <li>생활보호 PPF 4종</li>
-      </ul>
-      <div class="pkg-foot">
-        <span class="pkg-price">차종별 상담 안내</span>
-        <button class="pkg-link" data-pick="스탠다드 신차패키지">견적 문의 →</button>
-      </div>
-    </article>
-
-    <article class="pkg" data-cat="newcar">
-      <div class="pkg-top">
-        <h3>프리미엄 패키지</h3>
-        <span class="pkg-tag">예시 구성</span>
-      </div>
-      <ul class="pkg-list">
-        <li>정밀 신차검수 + 리포트</li>
-        <li>최상위 반사·비반사 썬팅</li>
-        <li>블랙박스 + 보조배터리</li>
-        <li>PPF 풀세트 · 유리막 코팅</li>
-      </ul>
-      <div class="pkg-foot">
-        <span class="pkg-price">차종별 상담 안내</span>
-        <button class="pkg-link" data-pick="프리미엄 신차패키지">견적 문의 →</button>
-      </div>
-    </article>
-
-    <article class="pkg" data-cat="single">
-      <div class="pkg-top">
-        <h3>블랙박스 · 보조배터리</h3>
-        <span class="pkg-tag">단독 시공</span>
-      </div>
-      <ul class="pkg-list">
-        <li>전·후방/4채널 블랙박스 깔끔 배선</li>
-        <li>보조배터리 · 흡음 마감 시공</li>
-      </ul>
-      <div class="pkg-foot">
-        <span class="pkg-price">제품별 상담 안내</span>
-        <button class="pkg-link" data-pick="블랙박스·보조배터리">견적 문의 →</button>
-      </div>
-    </article>
-
-    <article class="pkg" data-cat="single">
-      <div class="pkg-top">
-        <h3>유리막 · 가죽 코팅</h3>
-        <span class="pkg-tag">단독 시공</span>
-      </div>
-      <ul class="pkg-list">
-        <li>도장면 발수·방오 유리막 코팅</li>
-        <li>실내 시트 이염 방지 가죽 코팅</li>
-      </ul>
-      <div class="pkg-foot">
-        <span class="pkg-price">차종별 상담 안내</span>
-        <button class="pkg-link" data-pick="유리막·가죽 코팅">견적 문의 →</button>
-      </div>
-    </article>
-
-    <article class="pkg" data-cat="single">
-      <div class="pkg-top">
-        <h3>부분 PPF</h3>
-        <span class="pkg-tag">단독 시공</span>
-      </div>
-      <ul class="pkg-list">
-        <li>헤드라이트 · 사이드미러 · 주유구</li>
-        <li>B/C필러 하이그로시 보호</li>
-      </ul>
-      <div class="pkg-foot">
-        <span class="pkg-price">부위별 상담 안내</span>
-        <button class="pkg-link" data-pick="부분 PPF">견적 문의 →</button>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section class="block" style="padding-top: 0;">
-  <div class="media-banner">
-    <div>
-      <h3>영상·사진으로 만나는 디테일러</h3>
-      <p>실제 시공 과정과 차종별 농도 비교를 한곳에서 확인하실 수 있습니다. 자세한 시공 후기는 네이버 플레이스에서 만나보세요.</p>
-    </div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;">
-      <a href="https://naver.me/x52EIeWu" class="btn btn-ghost">네이버 플레이스</a>
-      <a href="#contact" class="btn btn-primary">시공 문의하기</a>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<section class="block" id="location">
-  <div class="section-head">
-    <h2>오시는 길</h2>
-    <p>경기 용인시 기흥구 구성로 173 1층 103호</p>
-  </div>
-  <div class="loc-grid">
-    <div class="map-box">
-      <iframe src="https://www.google.com/maps?q=37.2918099,127.1275258&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="디테일러 위치 지도"></iframe>
-    </div>
-    <div class="info-box">
-      <div>
-        <div class="info-row">
-          <span class="info-label">주소</span>
-          <span class="info-val">경기 용인시 기흥구 구성로 173 1층 103호</span>
-        </div>
-        <div class="info-row">
-          <span class="info-label">찾아오시는 길</span>
-          <span class="info-val">(구)경찰대학교 사거리에서 청덕동 방향 50~100m 좌측</span>
-        </div>
-        <div class="info-row">
-          <span class="info-label">영업시간</span>
-          <span class="info-val">월~토 09:00 ~ 19:00 · 일요일 휴무<br>(12/25 성탄절 · 01/01 새해 첫날 휴무 안내)</span>
-        </div>
-        <div class="info-row">
-          <span class="info-label">전화 문의</span>
-          <span class="info-val"><a href="tel:0507-1359-4558" style="text-decoration:underline;text-underline-offset:4px;">0507-1359-4558</a></span>
+      <div class="pkg-stage">
+        <p class="pkg-hint">원하는 패키지를 클릭하세요</p>
+        <div class="letter-row" role="tablist" aria-label="D T A I L 패키지 선택">
+          <button type="button" class="letter-btn active" role="tab" aria-selected="true" data-pkg="D">
+            <span class="glyph">D</span>
+            <span class="eng">Diamond</span>
+            <span class="kor">다이아몬드</span>
+          </button>
+          <button type="button" class="letter-btn" role="tab" aria-selected="false" data-pkg="T">
+            <span class="glyph">T</span>
+            <span class="eng">Tailored</span>
+            <span class="kor">테일러드</span>
+          </button>
+          <button type="button" class="letter-btn" role="tab" aria-selected="false" data-pkg="A">
+            <span class="glyph">A</span>
+            <span class="eng">Advanced</span>
+            <span class="kor">어드밴스드</span>
+          </button>
+          <button type="button" class="letter-btn" role="tab" aria-selected="false" data-pkg="I">
+            <span class="glyph">I</span>
+            <span class="eng">Ideal</span>
+            <span class="kor">아이디얼</span>
+          </button>
+          <button type="button" class="letter-btn" role="tab" aria-selected="false" data-pkg="L">
+            <span class="glyph">L</span>
+            <span class="eng">Lite</span>
+            <span class="kor">라이트</span>
+          </button>
         </div>
       </div>
-      <div class="info-links">
-        <a href="https://naver.me/x52EIeWu" class="btn btn-primary" style="flex:1;">네이버지도 열기</a>
-        <a href="https://maps.google.com/?cid=6481242539921868592" class="btn btn-ghost">구글지도</a>
+
+      <div class="pkg-detail" id="pkgDetail" aria-live="polite">
+        <div class="pkg-visual">
+          <img id="pkgImg" src="coating.jpg" alt="D 패키지 다이아몬드 시공 이미지">
+          <div class="pkg-visual-cap">
+            <span class="pkg-tier-tag" id="pkgTag">최상위 풀패키지</span>
+            <h3 id="pkgTitle">D · Diamond (다이아몬드)</h3>
+            <p id="pkgSub">최상위 틴팅부터 PPF·유리막·가죽 코팅까지 완성하는 풀패키지</p>
+          </div>
+        </div>
+        <div class="pkg-body">
+          <div class="detail-list" id="pkgItems"></div>
+          <div class="pkg-summary">
+            <div class="sum-row">
+              <span class="sum-label">패키지 시공 금액</span>
+              <span class="sum-val" id="pkgPrice">차종별 상담 안내</span>
+            </div>
+            <p class="sum-note" id="pkgNote">* 구성 및 차종별 확정 가격은 최종 확인 후 반영됩니다.<br>* 승용차 기준 안내 · SUV/썬루프 등 추가 옵션에 따라 금액이 변동될 수 있습니다.</p>
+          </div>
+          <div class="pkg-cta">
+            <a href="#reservation" class="btn btn-primary" id="pkgBookBtn">이 패키지로 예약 문의</a>
+            <a href="tel:0507-1359-4558" class="btn btn-ghost">전화 상담</a>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<div class="divider"></div>
-
-<section class="block" id="contact">
-  <div class="section-head">
-    <h2>간편 견적 문의</h2>
-    <p>차종과 희망 시공을 선택하시면 상담용 문구가 바로 정리됩니다. 아래 문구를 복사해 전화·문자로 편하게 문의해 주세요.</p>
-  </div>
-  <div class="form-card">
-    <form id="quoteForm" class="form-grid">
-      <label class="field">
-        차종 (예: 쏘렌토, 그랜저, EV3)
-        <input class="input" id="carModel" placeholder="차종을 입력해 주세요">
-      </label>
-      <label class="field">
-        출고 예정일 / 희망 시공일
-        <input class="input" id="targetDate" placeholder="예: 2027년 1월 중">
-      </label>
-      <label class="field">
-        희망 시공 항목
-        <select class="input" id="serviceSelect">
-          <option value="베이직 신차패키지">베이직 신차패키지</option>
-          <option value="스탠다드 신차패키지" selected>스탠다드 신차패키지</option>
-          <option value="프리미엄 신차패키지">프리미엄 신차패키지</option>
-          <option value="블랙박스·보조배터리">블랙박스 · 보조배터리</option>
-          <option value="유리막·가죽 코팅">유리막 · 가죽 코팅</option>
-          <option value="부분 PPF">부분 PPF</option>
-        </select>
-      </label>
-      <label class="field">
-        원하시는 농도 / 예산대
-        <input class="input" id="tintPref" placeholder="예: 전면 30% / 측후면 15%, 상담 후 결정">
-      </label>
-      <label class="field form-full">
-        추가 문의 사항
-        <textarea class="input" id="memo" placeholder="궁금한 점이나 원하시는 필름 브랜드를 적어 주세요."></textarea>
-      </label>
-      <div class="form-full" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px;">
-        <button type="submit" class="btn btn-primary">상담 문구 만들기</button>
-        <a href="tel:0507-1359-4558" class="btn btn-ghost">바로 전화하기</a>
+  <!-- LINE UP -->
+  <section id="lineup">
+    <div class="container">
+      <div class="section-head">
+        <h2>취급 라인업</h2>
+        <p>정품 보증서 발급이 가능한 14개 공식 윈도우 틴팅 브랜드와 브이쿨 케미컬 라인업입니다.</p>
       </div>
-    </form>
-    <div class="form-result" id="formResult"></div>
-  </div>
-</section>
+
+      <div class="logo-grid" aria-label="공식 취급 윈도우 틴팅 브랜드 로고 14종">
+          <div class="logo-card"><div class="logo-mark-box"><img src="logos/white/01-llumar-vertex.png" alt="LLumar VERTEX" loading="lazy"></div><span class="logo-label">루마 버텍스</span></div>
+          <div class="logo-card"><div class="logo-mark-box"><img src="logos/white/02-the-lx.png" alt="Solar Gard THE LX" loading="lazy"></div><span class="logo-label">솔라가드 LX</span></div>
+          <div class="logo-card"><div class="logo-mark-box"><img src="logos/white/03-haverkamp.png" alt="HAVERKAMP" loading="lazy"></div><span class="logo-label">하버캠프</span></div>
+          <div class="logo-card"><div class="logo-mark-box"><img src="logos/white/04-3m.png" alt="3M" loading="lazy"></div><span class="logo-label">3M</span></div>
+          <div class="logo-card"><div class="logo-mark-box"><img src="logos/white/05-tintacar.png" alt="Tint a Car" loading="lazy"></div><span class="logo-label">틴트어카</span></div>
+          <div class="logo-card"><div class="logo-mark-box"><img src="logos/white/06-huper-optik.png" alt="Hüper Optik" loading="lazy"></div><span class="logo-label">후퍼옵틱</span></div>
+          <div class="logo-card"><div class="logo-mark-box"><img src="logos/white/07-v-kool.png" alt="V-KOOL" loading="lazy"></div><span class="logo-label">브이쿨</span></div>
+          <div class="logo-card"><div class="logo-mark-box"><img src="logos/white/08-rayno.png" alt="RAYNO" loading="lazy"></div><span class="logo-label">레이노</span></div>
+          <div class="logo-card"><div class="logo-mark-box"><img src="logos/white/09-rainbow.png" alt="RAINBOW" loading="lazy"></div><span class="logo-label">레인보우</span></div>
+          <div class="logo-card"><div class="logo-mark-box"><img src="logos/white/10-blockford.png" alt="BLOCKFORD" loading="lazy"></div><span class="logo-label">블락포디</span></div>
+          <div class="logo-card"><div class="logo-mark-box"><img src="logos/white/11-glass-tint.png" alt="GLASS TINT" loading="lazy"></div><span class="logo-label">글라스틴트</span></div>
+          <div class="logo-card"><div class="logo-mark-box"><img src="logos/white/12-amateras.png" alt="AMATERAS" loading="lazy"></div><span class="logo-label">아마테라스</span></div>
+          <div class="logo-card"><div class="logo-mark-box"><img src="logos/white/13-ditec.png" alt="DITEC" loading="lazy"></div><span class="logo-label">디텍</span></div>
+          <div class="logo-card"><div class="logo-mark-box"><img src="logos/white/14-stek.png" alt="STEK" loading="lazy"></div><span class="logo-label">스텍</span></div>
+      </div>
+
+      <div class="coating-panel">
+        <div class="coating-photo">
+          <img src="coating.jpg" alt="V-KOOL 프리미엄 유리막 코팅 시공">
+        </div>
+        <div class="coating-copy">
+          <div class="vk-badge">
+            <img src="logos/white/07-v-kool.png" alt="V-KOOL">
+            <span>공식 케미컬 · 코팅</span>
+          </div>
+          <h3>코팅 · 케미컬 라인업</h3>
+          <p>도장면과 유리, 실내 가죽까지 차량 컨디션을 오래 지켜주는 브이쿨 전용 케미컬로 시공합니다.</p>
+          <div class="chem-list">
+            <div class="chem-item">
+              <span class="chem-cat">유리막 코팅제</span>
+              <span class="chem-name">V-KOOL S가드</span>
+            </div>
+            <div class="chem-item">
+              <span class="chem-cat">유리발수제</span>
+              <span class="chem-name">V-KOOL 레인블록</span>
+            </div>
+            <div class="chem-item">
+              <span class="chem-cat">가죽 코팅제</span>
+              <span class="chem-name">V-KOOL 오닉스코트</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pending-strip">
+        <div class="pending-card">
+          <span class="pending-title">PPF 보호필름 라인업</span>
+          <span class="pending-state">확정 후 업데이트 예정</span>
+        </div>
+        <div class="pending-card">
+          <span class="pending-title">윈드쉴드 필름 라인업</span>
+          <span class="pending-state">확정 후 업데이트 예정</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section id="location">
+    <div class="container">
+      <div class="section-head">
+        <h2>오시는 길</h2>
+        <p>경기 용인시 기흥구 구성로 173 1층 103호</p>
+      </div>
+
+      <div class="loc-grid">
+        <div class="map-frame">
+            <iframe
+              title="디테일러 위치 지도"
+              src="https://www.google.com/maps?q=37.2918099,127.1275258&z=15&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen>
+            </iframe>
+          </div>
+        <div class="loc-info">
+          <div>
+            <div class="info-row">
+              <div class="info-label">주소</div>
+              <div class="info-val">경기 용인시 기흥구 구성로 173 1층 103호</div>
+            </div>
+            <div class="info-row">
+              <div class="info-label">찾아오시는 길</div>
+              <div class="info-val">(구)경찰대학교 사거리에서 청덕동 방향 50~100m 좌측</div>
+            </div>
+            <div class="info-row">
+              <div class="info-label">영업시간</div>
+              <div class="info-val">월~토 09:00 ~ 19:00 · 일요일 휴무</div>
+            </div>
+            <div class="info-row">
+              <div class="info-label">전화 문의</div>
+              <div class="info-val"><a href="tel:0507-1359-4558">0507-1359-4558</a></div>
+            </div>
+          </div>
+          <div class="loc-btns">
+            <a href="https://naver.me/x52EIeWu" target="_blank" rel="noopener" class="btn btn-primary">네이버지도 열기</a>
+            <a href="https://maps.google.com/?cid=6481242539921868592" target="_blank" rel="noopener" class="btn btn-ghost">구글지도</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVATION -->
+  <section id="reservation">
+    <div class="container">
+      <div class="section-head center">
+        <h2>예약 · 견적 문의</h2>
+        <p>차종과 원하시는 시공을 남겨주시면 빠르게 확인 후 상담 연락드리겠습니다.</p>
+      </div>
+
+      <form class="res-card" id="resForm" novalidate>
+        <div class="consent-box">
+          <div class="consent-toggle">
+            <label class="check-line">
+              <input type="checkbox" id="consentCheck" required>
+              <span>개인정보 수집 및 이용에 동의합니다. (필수)</span>
+            </label>
+            <button type="button" class="consent-more" id="consentMore">내용 보기</button>
+          </div>
+          <div class="consent-detail" id="consentDetail">
+            수집 항목: 이름, 연락처, 차종, 희망 시공 및 문의 내용<br>
+            수집 목적: 시공 상담, 견적 안내 및 예약 일정 확인<br>
+            보유 기간: 상담 종료 후 1년 (요청 시 즉시 파기)
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="fName">이름</label>
+            <input type="text" id="fName" name="name" placeholder="성함을 입력해 주세요" required>
+          </div>
+          <div class="field">
+            <label for="fPhone">연락처</label>
+            <input type="tel" id="fPhone" name="phone" placeholder="010-0000-0000" required>
+          </div>
+          <div class="field">
+            <label for="fCar">차종</label>
+            <input type="text" id="fCar" name="car" placeholder="예: 쏘렌토, 그랜저, EV3" required>
+          </div>
+          <div class="field">
+            <label for="fDate">출고 예정일 / 희망 시공일</label>
+            <input type="text" id="fDate" name="date" placeholder="예: 2027년 1월 중">
+          </div>
+          <div class="field full">
+            <label>원하시는 시공 (중복 선택 가능)</label>
+            <div class="chip-group" id="svcChips">
+              <label class="svc-chip"><input type="checkbox" value="D 패키지 (Diamond)">D 패키지</label>
+              <label class="svc-chip"><input type="checkbox" value="T 패키지 (Tailored)">T 패키지</label>
+              <label class="svc-chip"><input type="checkbox" value="A 패키지 (Advanced)">A 패키지</label>
+              <label class="svc-chip"><input type="checkbox" value="I 패키지 (Ideal)">I 패키지</label>
+              <label class="svc-chip"><input type="checkbox" value="L 패키지 (Lite)">L 패키지</label>
+              <label class="svc-chip"><input type="checkbox" value="윈도우 틴팅 단독">윈도우 틴팅</label>
+              <label class="svc-chip"><input type="checkbox" value="PPF · 윈드쉴드">PPF · 윈드쉴드</label>
+              <label class="svc-chip"><input type="checkbox" value="코팅 (유리막·발수·가죽)">코팅 · 케미컬</label>
+            </div>
+          </div>
+          <div class="field full">
+            <label for="fMemo">추가 문의 사항</label>
+            <textarea id="fMemo" name="memo" placeholder="희망 필름 브랜드, 농도(예: 전면 30% / 측후면 15%), 예산대 등을 편하게 적어주세요."></textarea>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="submitBtn">예약 · 견적 신청하기</button>
+          <a href="tel:0507-1359-4558" class="btn btn-ghost">0507-1359-4558 전화</a>
+        </div>
+
+        <div class="form-msg" id="formMsg">
+          <strong id="msgTitle"></strong>
+          <p id="msgDesc" style="margin:6px 0 0;color:var(--muted);font-size:13px;"></p>
+          <pre id="msgPre"></pre>
+          <button type="button" class="copy-btn" id="copyBtn">문의 내용 복사</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
 
 <footer>
-  <div class="footer-brand" style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
-    <img src="logo-detailer.png" alt="디테일러 로고" style="width:28px;height:28px;border-radius:6px;object-fit:cover;border:1px solid rgba(201,157,126,0.35);">
-    <span>디테일러 (D'tailor)</span>
-  </div>
-  <div>상호명: 디테일러 &nbsp;|&nbsp; 대표자: 김유미 &nbsp;|&nbsp; 사업자등록번호: 588-53-00544</div>
-  <div>주소: 경기 용인시 기흥구 구성로 173 1층 103호 &nbsp;|&nbsp; 연락처: 0507-1359-4558 &nbsp;|&nbsp; 이메일: constantan11@naver.com</div>
-  <div style="margin-top:8px;">Copyright ⓒ 2026 D'tailor. All rights reserved.</div>
+  <div class="footer-brand">D'tailor</div>
+  <div>경기 용인시 기흥구 구성로 173 1층 103호 | 전화: 0507-1359-4558 | 이메일: constantan11@naver.com</div>
+  <div>Copyright ⓒ 2026 D'tailor. All rights reserved.</div>
 </footer>
 
-<button class="fab" id="fabBtn" type="button">상담하기</button>
-
-<div class="modal-back" id="modalBack" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal">
-    <div class="modal-head">
-      <h3 id="modalTitle">디테일러 상담 연결</h3>
-      <button class="close-btn" id="closeModal" aria-label="닫기">×</button>
-    </div>
-    <div class="modal-actions">
-      <a href="tel:0507-1359-4558" class="primary-row"><span>전화 상담 연결</span><span>0507-1359-4558</span></a>
-      <a href="https://naver.me/x52EIeWu"><span>네이버 플레이스 · 리뷰 보기</span><span>→</span></a>
-      <a href="mailto:constantan11@naver.com"><span>이메일 문의</span><span>constantan11@naver.com</span></a>
-    </div>
-  </div>
-</div>
+<a href="#reservation" class="fab">예약하기</a>
 
 <script>
-  const menuBtn = document.getElementById("menuBtn");
-  const mobileMenu = document.getElementById("mobileMenu");
-  menuBtn.addEventListener("click", () => {
-    mobileMenu.classList.toggle("open");
-  });
-  mobileMenu.querySelectorAll("a").forEach((a) => {
-    a.addEventListener("click", () => mobileMenu.classList.remove("open"));
-  });
+  const PACKAGES = {
+    D: {
+      tag: '최상위 풀패키지',
+      title: 'D · Diamond (다이아몬드)',
+      sub: '최상위 틴팅부터 PPF · 유리막 · 가죽 코팅까지 완성하는 풀패키지',
+      img: 'coating.jpg',
+      chipValue: 'D 패키지 (Diamond)',
+      price: '차종별 상담 안내',
+      items: [
+        ['정밀 신차검수 + 리포트', '도장·단차·유리·실내 사진 공유', '포함'],
+        ['최상위 윈도우 틴팅', '취급 전 브랜드 선택 가능 (반사·비반사)', '상담'],
+        ['PPF 보호필름 풀 구성', '외장·생활보호 부위 맞춤 시공', '상담'],
+        ['블랙박스 · 보조배터리', '흡음 마감 배선 시공', '상담'],
+        ['V-KOOL 코팅 풀세트', 'S가드 유리막 · 레인블록 발수 · 오닉스코트 가죽', '상담']
+      ]
+    },
+    T: {
+      tag: '하이엔드 맞춤',
+      title: 'T · Tailored (테일러드)',
+      sub: '하이엔드 필름과 핵심 PPF · 코팅 구성을 알차게 담은 맞춤 패키지',
+      img: 'pkg-t.jpg',
+      chipValue: 'T 패키지 (Tailored)',
+      price: '차종별 상담 안내',
+      items: [
+        ['정밀 신차검수 + 리포트', '체크리스트 기반 검수 및 사진 전송', '포함'],
+        ['하이엔드 윈도우 틴팅', '주야간 시인성 · 열차단 상위 등급', '상담'],
+        ['생활보호 6종 + 부분 PPF', '주요 스크래치 노출 부위 보호', '상담'],
+        ['블랙박스 설치', '깔끔한 흡음 배선 마감', '상담'],
+        ['V-KOOL 유리막 · 발수 코팅', 'S가드 유리막 · 레인블록 발수', '상담']
+      ]
+    },
+    A: {
+      tag: '주력 인기 패키지',
+      title: 'A · Advanced (어드밴스드)',
+      sub: '가장 많이 선택하는 베스트셀러 필름과 균형 잡힌 신차패키지',
+      img: 'tinting.png',
+      chipValue: 'A 패키지 (Advanced)',
+      price: '차종별 상담 안내',
+      items: [
+        ['정밀 신차검수 + 리포트', '도장·단차·유리·실내 점검', '포함'],
+        ['베스트셀러 윈도우 틴팅', '취급 14개 브랜드 1:1 추천', '상담'],
+        ['생활보호 PPF 패키지', '도어컵·도어엣지·주유구 등 핵심 부위', '상담'],
+        ['블랙박스 설치', '전·후방 깔끔 배선', '상담'],
+        ['V-KOOL 레인블록 발수', '전·측·후면 유리 발수 코팅', '상담']
+      ]
+    },
+    I: {
+      tag: '실속형 스탠다드',
+      title: 'I · Ideal (아이디얼)',
+      sub: '필수 보호와 합리적인 열차단 필름을 조합한 스탠다드 패키지',
+      img: 'inspection.png',
+      chipValue: 'I 패키지 (Ideal)',
+      price: '차종별 상담 안내',
+      items: [
+        ['정밀 신차검수 + 리포트', '출고 상태 꼼꼼한 점검', '포함'],
+        ['프리미엄 열차단 틴팅', '운행 환경 맞춤 농도 제안', '상담'],
+        ['생활보호 PPF 기본', '도어컵 · 도어엣지 · 주유구 등', '상담'],
+        ['V-KOOL 레인블록 발수', '전면 유리 발수 코팅', '상담']
+      ]
+    },
+    L: {
+      tag: '입문 패키지',
+      title: 'L · Lite (라이트)',
+      sub: '꼭 필요한 기본기만 담아 부담 없이 시작하는 입문 패키지',
+      img: 'pkg-l.jpg',
+      chipValue: 'L 패키지 (Lite)',
+      price: '차종별 상담 안내',
+      items: [
+        ['신차 기본 검수', '주요 외관 · 유리 상태 확인', '포함'],
+        ['열차단 윈도우 틴팅', '정품 필름 정량 시공', '상담'],
+        ['생활보호 PPF 기본', '도어컵 · 도어엣지', '상담'],
+        ['V-KOOL 레인블록 발수', '전면 유리 발수 코팅', '상담']
+      ]
+    }
+  };
 
-  // Package filter tabs
-  const tabs = document.querySelectorAll(".tab");
-  const pkgs = document.querySelectorAll(".pkg");
-  tabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      tabs.forEach((t) => t.classList.remove("active"));
-      tab.classList.add("active");
-      const filter = tab.dataset.filter;
-      pkgs.forEach((pkg) => {
-        const show = filter === "all" || pkg.dataset.cat === filter;
-        pkg.classList.toggle("hidden", !show);
-      });
+  let currentPkg = 'D';
+  const letterBtns = document.querySelectorAll('.letter-btn');
+  const pkgImg = document.getElementById('pkgImg');
+  const pkgTag = document.getElementById('pkgTag');
+  const pkgTitle = document.getElementById('pkgTitle');
+  const pkgSub = document.getElementById('pkgSub');
+  const pkgItems = document.getElementById('pkgItems');
+  const pkgPrice = document.getElementById('pkgPrice');
+  const pkgDetail = document.getElementById('pkgDetail');
+  const pkgBookBtn = document.getElementById('pkgBookBtn');
+
+  function renderPkg(key) {
+    const p = PACKAGES[key];
+    if (!p) return;
+    currentPkg = key;
+    letterBtns.forEach(b => {
+      const active = b.dataset.pkg === key;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-selected', String(active));
+    });
+    pkgImg.src = p.img;
+    pkgImg.alt = p.title + ' 시공 이미지';
+    pkgTag.textContent = p.tag;
+    pkgTitle.textContent = p.title;
+    pkgSub.textContent = p.sub;
+    pkgPrice.textContent = p.price;
+    pkgItems.innerHTML = p.items.map(([name, sub, price]) => `
+      <div class="detail-row">
+        <div>
+          <div class="detail-name">${name}</div>
+          <div class="detail-sub">${sub}</div>
+        </div>
+        <div class="detail-price">${price}</div>
+      </div>
+    `).join('');
+    pkgDetail.style.animation = 'none';
+    pkgDetail.offsetHeight;
+    pkgDetail.style.animation = '';
+  }
+
+  letterBtns.forEach(b => b.addEventListener('click', () => renderPkg(b.dataset.pkg)));
+  renderPkg('D');
+
+  // Pre-select package when tapping booking button
+  pkgBookBtn.addEventListener('click', () => {
+    const targetVal = PACKAGES[currentPkg].chipValue;
+    document.querySelectorAll('#svcChips input').forEach(inp => {
+      if (['D 패키지 (Diamond)', 'T 패키지 (Tailored)', 'A 패키지 (Advanced)', 'I 패키지 (Ideal)', 'L 패키지 (Lite)'].includes(inp.value)) {
+        inp.checked = inp.value === targetVal;
+        inp.closest('.svc-chip').classList.toggle('selected', inp.checked);
+      }
     });
   });
 
-  // Pick package -> jump to form
-  const serviceSelect = document.getElementById("serviceSelect");
-  document.querySelectorAll(".pkg-link").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const pick = btn.dataset.pick;
-      serviceSelect.value = pick;
-      document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+  // Mobile nav
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+  // Service chips
+  document.querySelectorAll('.svc-chip').forEach(chip => {
+    const input = chip.querySelector('input');
+    chip.addEventListener('click', (e) => {
+      if (e.target.tagName !== 'INPUT') input.checked = !input.checked;
+      chip.classList.toggle('selected', input.checked);
     });
   });
 
-  // Quote summary preview
-  const quoteForm = document.getElementById("quoteForm");
-  const formResult = document.getElementById("formResult");
-  quoteForm.addEventListener("submit", (e) => {
+  // Consent toggle
+  document.getElementById('consentMore').addEventListener('click', () => {
+    document.getElementById('consentDetail').classList.toggle('open');
+  });
+
+  // Form submit
+  const form = document.getElementById('resForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const formMsg = document.getElementById('formMsg');
+  const msgTitle = document.getElementById('msgTitle');
+  const msgDesc = document.getElementById('msgDesc');
+  const msgPre = document.getElementById('msgPre');
+
+  function showResult(type, desc, text) {
+    msgTitle.textContent = type === 'success' ? '접수 완료' : '문구 복사 안내';
+    msgDesc.textContent = desc;
+    msgPre.textContent = text;
+    formMsg.classList.add('show');
+    formMsg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  const copyBtn = document.getElementById('copyBtn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', () => {
+      const txt = msgPre.textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => {
+          copyBtn.textContent = '복사되었습니다';
+          setTimeout(() => (copyBtn.textContent = '문의 내용 복사'), 1800);
+        }).catch(() => {});
+      }
+    });
+  }
+
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const car = document.getElementById("carModel").value.trim() || "(미입력)";
-    const date = document.getElementById("targetDate").value.trim() || "(미입력)";
-    const service = serviceSelect.value;
-    const tint = document.getElementById("tintPref").value.trim() || "상담 후 결정";
-    const memo = document.getElementById("memo").value.trim();
+    const consent = document.getElementById('consentCheck').checked;
+    const name = document.getElementById('fName').value.trim();
+    const phone = document.getElementById('fPhone').value.trim();
+    const car = document.getElementById('fCar').value.trim();
+    const dateVal = document.getElementById('fDate').value.trim();
+    const memo = document.getElementById('fMemo').value.trim();
+    const selected = Array.from(document.querySelectorAll('#svcChips input:checked')).map(i => i.value);
 
-    let text = `[디테일러 시공 문의]\n• 차종: ${car}\n• 희망일: ${date}\n• 시공 항목: ${service}\n• 농도/예산: ${tint}`;
-    if (memo) text += `\n• 메모: ${memo}`;
-    text += `\n\n※ 전화 문의: 0507-1359-4558`;
+    if (!consent) {
+      showResult('fallback', '개인정보 수집 및 이용 동의에 체크해 주세요.', '체크 후 다시 신청 버튼을 눌러 주세요.');
+      return;
+    }
+    if (!name || !phone || !car) {
+      showResult('fallback', '이름, 연락처, 차종을 모두 입력해 주세요.', '필수 항목이 비어 있습니다.');
+      return;
+    }
 
-    formResult.textContent = text;
-    formResult.classList.add("show");
-  });
+    const summaryText = [
+      `[D'tailor 예약·견적 문의]`,
+      `이름: ${name}`,
+      `연락처: ${phone}`,
+      `차종: ${car}`,
+      `시공 항목: ${selected.join(', ') || '상담 희망'}`,
+      `희망 일정: ${dateVal || '미정'}`,
+      memo ? `추가 문의: ${memo}` : ''
+    ].filter(Boolean).join('\n');
 
-  // Floating consult modal
-  const fabBtn = document.getElementById("fabBtn");
-  const modalBack = document.getElementById("modalBack");
-  const closeModal = document.getElementById("closeModal");
-  fabBtn.addEventListener("click", () => modalBack.classList.add("open"));
-  closeModal.addEventListener("click", () => modalBack.classList.remove("open"));
-  modalBack.addEventListener("click", (e) => {
-    if (e.target === modalBack) modalBack.classList.remove("open");
+    
+        const payload = {
+          _subject: `[D'tailor 예약문의] ${car} · ${selected.join(', ') || '상담 희망'}`,
+          _template: 'table',
+          이름: name,
+          연락처: phone,
+          차종: car,
+          원하는_시공: selected.join(', ') || '미선택 (상담 희망)',
+          희망_일정: dateVal || '미정',
+          추가_문의: memo || '없음'
+        };
+        submitBtn.disabled = true;
+        submitBtn.textContent = '접수 중...';
+        try {
+          const res = await fetch('https://formsubmit.co/ajax/constantan11@naver.com', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok) {
+            showResult('success', '예약 문의가 접수되었습니다. 확인 후 빠르게 연락드리겠습니다.', summaryText);
+            form.reset();
+          } else {
+            showResult('fallback', '자동 전송이 잠시 지연되고 있습니다. 아래 문구를 복사해 전화 또는 이메일로 보내 주세요.', summaryText);
+          }
+        } catch (err) {
+          showResult('fallback', '네트워크 연결을 확인한 뒤 다시 시도하시거나, 아래 문구로 바로 문의해 주세요.', summaryText);
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = '예약 · 견적 신청하기';
+        }
+        
   });
 </script>
 </body>
