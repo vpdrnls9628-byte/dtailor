@@ -219,9 +219,9 @@
   .hero h1 {
     margin: 0 0 18px;
     font-size: clamp(38px, 7vw, 68px);
-    font-weight: 800;
-    line-height: 1.12;
-    letter-spacing: -0.03em;
+    font-weight: 500;
+    line-height: 1.14;
+    letter-spacing: -0.025em;
   }
   .hero p {
     margin: 0 auto 30px;
@@ -597,50 +597,75 @@
     letter-spacing: 0.02em;
   }
 
-  /* Chemical / Coating Showcase (no AI header photo) */
-  .coating-panel {
-    margin-top: 32px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    overflow: hidden;
+  /* Floating V-KOOL Bottle Lineup (Pure Black GYEON-style) */
+  #coating-lineup {
+    background: #000000;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
   }
-  .coating-copy {
-    padding: 30px 28px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 18px;
-  }
-  .coating-copy h3 {
-    margin: 0;
-    font-size: 24px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-  }
-  .coating-copy > p {
-    margin: 0;
+  .bottle-sub {
+    margin: 10px auto 0;
     font-size: 14px;
-    color: var(--muted);
+    color: rgba(244, 245, 247, 0.72);
+    text-align: center;
   }
-  .chem-list {
+  .bottle-sub strong {
+    color: #7FA7FF;
+    font-weight: 600;
+  }
+  .bottle-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px 36px;
+    max-width: 780px;
+    margin: 48px auto 0;
+    align-items: end;
   }
-  .chem-item {
+  .bottle-col {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 18px 20px;
-    border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    background: var(--surface-2);
-    gap: 6px;
+    align-items: center;
+    text-align: center;
+    background: #000000;
   }
-  .chem-cat { font-size: 12px; color: var(--muted); }
-  .chem-name { font-size: 16px; font-weight: 700; color: var(--ink); }
+  .bottle-name {
+    margin: 0 0 8px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #FFFFFF;
+    letter-spacing: -0.015em;
+  }
+  .bottle-desc {
+    margin: 0 0 18px;
+    font-size: 13px;
+    color: rgba(244, 245, 247, 0.68);
+    line-height: 1.5;
+  }
+  .bottle-specs {
+    list-style: none;
+    margin: 0 0 28px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    color: rgba(244, 245, 247, 0.85);
+    line-height: 1.45;
+  }
+  .bottle-img-wrap {
+    width: 100%;
+    height: 280px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: #000000;
+  }
+  .bottle-img-wrap img {
+    max-height: 280px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+  }
 
   .pending-strip {
     margin-top: 16px;
@@ -955,7 +980,6 @@
   @media (max-width: 960px) {
     .loc-grid { grid-template-columns: 1fr; gap: 18px; }
     .logo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .chem-list { grid-template-columns: 1fr; }
   }
   @media (max-width: 720px) {
     .nav-links { display: none; }
@@ -974,7 +998,9 @@
     .logo-card img { max-width: 80%; max-height: 40px; }
     .pending-strip, .form-grid { grid-template-columns: 1fr; }
     .res-card { padding: 22px 18px; }
-    .coating-copy { padding: 22px 18px; }
+    .bottle-grid { grid-template-columns: 1fr; gap: 52px; margin-top: 38px; }
+    .bottle-img-wrap { height: 240px; }
+    .bottle-img-wrap img { max-height: 240px; }
   }
 </style>
 </head>
@@ -1008,7 +1034,6 @@
   <section class="hero" style="border-top:none;">
     <img src="hero.png" alt="디테일러 시공 스튜디오" class="hero-bg">
     <div class="hero-content">
-      <div class="hero-badge">용인 기흥 · 현대 / 기아 신차패키지 &amp; 썬팅</div>
       <h1>출고의 끝,<br>디테일의 시작</h1>
       <p>진실성 있는 시공, 명쾌한 상담.<br>출고부터 인도까지 디테일러가 당신의 설렘과 함께합니다.</p>
       <div class="hero-actions">
@@ -1109,6 +1134,44 @@
         <div class="pending-card">
           <span class="pending-title">윈드쉴드 필름 라인업</span>
           <span class="pending-state">확정 후 업데이트 예정</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COATING LINE UP (Pure Black Floating Bottles — Verified Official Assets Only) -->
+  <section id="coating-lineup">
+    <div class="container">
+      <div class="section-head center">
+        <h2>COATING LINE UP</h2>
+        <p class="bottle-sub">디테일러는 <strong>V-KOOL</strong> 정품 코팅제만 사용합니다.</p>
+      </div>
+
+      <div class="bottle-grid">
+        <div class="bottle-col">
+          <h3 class="bottle-name">Onyx Coat (오닉스 코팅)</h3>
+          <p class="bottle-desc">오염과 정전기를 막는 실내 가죽 보호 코팅</p>
+          <ul class="bottle-specs">
+            <li>· 성분 : 실록산 베이스</li>
+            <li>· 보증 : 1년</li>
+            <li>· 시공 : 반나절 · 당일 출고</li>
+          </ul>
+          <div class="bottle-img-wrap">
+            <img src="bottle-onyx.jpg" alt="V-KOOL Onyx Coat 가죽 보호 코팅" loading="lazy">
+          </div>
+        </div>
+
+        <div class="bottle-col">
+          <h3 class="bottle-name">Rain Block (레인블록)</h3>
+          <p class="bottle-desc">비 오는 날에도 선명한 유리 전용 발수 코팅</p>
+          <ul class="bottle-specs">
+            <li>· 부위 : 전면 · 측면 · 후면 유리</li>
+            <li>· 보증 : 6개월</li>
+            <li>· 시공 : 1~2시간 · 당일 출고</li>
+          </ul>
+          <div class="bottle-img-wrap">
+            <img src="bottle-rainblock.jpg" alt="V-KOOL Rain Block 유리 발수 코팅" loading="lazy">
+          </div>
         </div>
       </div>
     </div>
