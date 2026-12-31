@@ -268,6 +268,22 @@
   section {
     padding: 84px 20px;
     border-top: 1px solid rgba(255, 255, 255, 0.06);
+    scroll-margin-top: var(--nav-h);
+  }
+  /* Full-screen showroom frames for each product lineup */
+  #lineup,
+  #ppf-lineup,
+  #coating-lineup {
+    min-height: calc(100vh - var(--nav-h));
+    min-height: calc(100svh - var(--nav-h));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  #lineup > .container,
+  #ppf-lineup > .container,
+  #coating-lineup > .container {
+    width: 100%;
   }
   .container {
     max-width: var(--maxw);
