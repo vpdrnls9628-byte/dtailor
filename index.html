@@ -739,18 +739,26 @@
     gap: 22px;
   }
   .map-frame {
+    display: block;
     border-radius: 16px;
     overflow: hidden;
-    border: 1px solid var(--line);
-    background: var(--surface);
-    min-height: 320px;
+    border: 1px solid rgba(226, 197, 174, 0.18);
+    background: #0b0c0e;
+    aspect-ratio: 16 / 10;
+    transition: border-color 0.25s ease;
   }
-  .map-frame iframe {
+  .map-frame:hover {
+    border-color: rgba(226, 197, 174, 0.45);
+  }
+  .map-frame img {
     width: 100%;
     height: 100%;
-    min-height: 320px;
-    border: 0;
-    filter: grayscale(0.25) contrast(1.05);
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .map-frame:hover img {
+    transform: scale(1.02);
   }
   .map-placeholder {
     border-radius: 16px;
@@ -1235,32 +1243,22 @@
     <div class="container">
       <div class="section-head">
         <h2>오시는 길</h2>
-        <p>경기 용인시 기흥구 구성로 173 1층 103호</p>
+        <p>경기 용인시 기흥구 구성로 173 디테일러</p>
       </div>
 
       <div class="loc-grid">
-        <div class="map-frame">
-            <iframe
-              title="디테일러 위치 지도"
-              src="https://www.google.com/maps?q=37.2918099,127.1275258&z=15&output=embed"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              allowfullscreen>
-            </iframe>
-          </div>
+        <a href="https://naver.me/x52EIeWu" target="_blank" rel="noopener" class="map-frame map-art-link" aria-label="디테일러 약도 — 네이버지도에서 열기">
+            <img src="location-map.jpg?v=1" alt="디테일러 약도 · 경기 용인시 기흥구 구성로 173 디테일러" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">
+          </a>
         <div class="loc-info">
           <div>
             <div class="info-row">
               <div class="info-label">주소</div>
-              <div class="info-val">경기 용인시 기흥구 구성로 173 1층 103호</div>
-            </div>
-            <div class="info-row">
-              <div class="info-label">찾아오시는 길</div>
-              <div class="info-val">(구)경찰대학교 사거리에서 청덕동 방향 50~100m 좌측</div>
+              <div class="info-val">경기 용인시 기흥구 구성로 173 디테일러</div>
             </div>
             <div class="info-row">
               <div class="info-label">영업시간</div>
-              <div class="info-val">월~토 09:00 ~ 19:00 · 일요일 휴무</div>
+              <div class="info-val">월~금 09:00 ~ 19:00 · 토 09:00 ~ 15:00 · 일요일 휴무</div>
             </div>
             <div class="info-row">
               <div class="info-label">전화 문의</div>
@@ -1354,7 +1352,7 @@
 
 <footer>
   <div class="footer-brand">D'tailor</div>
-  <div>경기 용인시 기흥구 구성로 173 1층 103호 | 전화: 0507-1359-4558 | 이메일: constantan11@naver.com</div>
+  <div>경기 용인시 기흥구 구성로 173 디테일러 | <a href="tel:0507-1359-4558" style="color:var(--accent);text-decoration:underline;text-underline-offset:3px;">전화 문의하기</a> | 이메일: constantan11@naver.com</div>
   <div>Copyright ⓒ 2026 D'tailor. All rights reserved.</div>
 </footer>
 
@@ -1369,12 +1367,12 @@
       discBadge: '325만원 할인',
       finalPrice: '3,200,000원',
       items: [
-        { name: '프리미엄 틴팅', sub: 'VK / VKB', price: '3,600,000원 상당' },
+        { name: '프리미엄 틴팅', sub: 'VK / VKB', price: '3,600,000원' },
         { name: '유리막 코팅', sub: 'V-KOOL S가드', price: '800,000원' },
         { name: '가죽 코팅', sub: 'V-KOOL 오닉스코트', price: '500,000원' },
         { name: '전체 유리발수', sub: 'V-KOOL 레인블록', price: '450,000원' },
-        { name: 'PPF 10종', sub: '', price: '500,000원' },
-        { name: '도어가드 PPF 4개', sub: '', price: '400,000원' },
+        { name: 'PPF 10종', sub: 'STEK', price: '500,000원' },
+        { name: '도어가드 PPF', sub: 'STEK · 4도어', price: '400,000원' },
         { name: 'GPS 부스터', sub: '', price: '200,000원' }
       ]
     },
