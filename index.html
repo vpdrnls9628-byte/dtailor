@@ -39,8 +39,15 @@
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: var(--nav-h);
+    scroll-snap-type: y proximity;
     background: var(--bg);
     color: var(--ink);
+  }
+  @media (min-width: 721px) and (min-height: 761px) {
+    html {
+      scroll-snap-type: y mandatory;
+    }
   }
   body {
     margin: 0;
@@ -269,6 +276,8 @@
     padding: 72px 20px;
     border-top: 1px solid rgba(255, 255, 255, 0.06);
     scroll-margin-top: var(--nav-h);
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
     min-height: calc(100vh - var(--nav-h));
     min-height: calc(100svh - var(--nav-h));
     display: flex;
@@ -314,21 +323,21 @@
     border-top: 1px solid rgba(255, 255, 255, 0.06);
   }
   .pkg-screen-wrap {
-    max-width: 720px;
+    max-width: min(1040px, 90vw);
     width: 100%;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: clamp(14px, 2vh, 22px);
     animation: fadeUp 0.28s ease;
   }
   .pkg-screen-kicker {
     margin: 0;
     text-align: center;
     font-family: "Cinzel", serif;
-    font-size: clamp(16px, 2.2vw, 20px);
+    font-size: clamp(18px, 2.4vw, 26px);
     font-weight: 600;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.16em;
     color: var(--accent);
     text-transform: uppercase;
   }
@@ -421,7 +430,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    padding: 15px 22px;
+    padding: clamp(15px, 2.2vh, 22px) clamp(20px, 3vw, 34px);
     border-bottom: 1px solid rgba(255, 255, 255, 0.07);
   }
   .pkg-spec-row:last-child {
@@ -430,48 +439,48 @@
   .spec-left {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
     flex-wrap: wrap;
     min-width: 0;
   }
   .spec-dot {
-    width: 7px;
-    height: 7px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     background: var(--accent);
     flex-shrink: 0;
     opacity: 0.92;
   }
   .spec-name {
-    font-size: clamp(17px, 2.2vw, 19px);
+    font-size: clamp(17.5px, 2vw, 22px);
     font-weight: 700;
     color: var(--ink);
     letter-spacing: -0.015em;
   }
   .spec-sub {
-    font-size: clamp(14px, 1.8vw, 15px);
+    font-size: clamp(14px, 1.5vw, 17px);
     color: rgba(244, 245, 247, 0.68);
   }
 
-  /* Final Price Receipt (Single source of prices) */
+  /* Final Price Receipt (Single source of prices — fluid across laptop & desktop) */
   .pkg-receipt {
     border-radius: 16px;
     background: #121418;
     border: 1px solid rgba(255, 255, 255, 0.12);
-    padding: 30px 28px 26px;
+    padding: clamp(22px, 3vh, 32px) clamp(22px, 3.5vw, 40px) clamp(20px, 2.6vh, 28px);
   }
   .receipt-list {
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    margin-bottom: 24px;
+    gap: clamp(9px, 1.3vh, 13px);
+    margin-bottom: clamp(16px, 2.2vh, 22px);
   }
   .receipt-row {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
     gap: 16px;
-    padding-bottom: 13px;
+    padding-bottom: clamp(8px, 1.1vh, 12px);
     border-bottom: 1px dashed rgba(255, 255, 255, 0.10);
     font-variant-numeric: tabular-nums;
   }
@@ -480,7 +489,7 @@
     padding-bottom: 0;
   }
   .receipt-name {
-    font-size: clamp(15.5px, 2.1vw, 17.5px);
+    font-size: clamp(15.5px, 1.6vw, 19.5px);
     font-weight: 600;
     color: rgba(244, 245, 247, 0.92);
     letter-spacing: -0.01em;
@@ -488,11 +497,11 @@
   .receipt-name span {
     font-weight: 400;
     color: rgba(244, 245, 247, 0.62);
-    font-size: clamp(13px, 1.7vw, 14.5px);
-    margin-left: 8px;
+    font-size: clamp(13px, 1.3vw, 15.5px);
+    margin-left: 10px;
   }
   .receipt-price {
-    font-size: clamp(15.5px, 2.1vw, 17.5px);
+    font-size: clamp(16px, 1.65vw, 20px);
     font-weight: 700;
     color: rgba(244, 245, 247, 0.90);
     white-space: nowrap;
@@ -500,10 +509,10 @@
   }
   .receipt-total-box {
     border-top: 1px solid rgba(255, 255, 255, 0.20);
-    padding-top: 20px;
+    padding-top: clamp(14px, 2vh, 20px);
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: clamp(6px, 1vh, 10px);
     font-variant-numeric: tabular-nums;
   }
   .tot-line {
@@ -513,12 +522,12 @@
     gap: 12px;
   }
   .tot-label {
-    font-size: clamp(15.5px, 2vw, 17px);
+    font-size: clamp(16px, 1.6vw, 19px);
     font-weight: 500;
     color: rgba(244, 245, 247, 0.76);
   }
   .tot-orig {
-    font-size: clamp(20px, 2.8vw, 23px);
+    font-size: clamp(20px, 2.2vw, 26px);
     font-weight: 600;
     color: rgba(244, 245, 247, 0.72);
   }
@@ -527,29 +536,29 @@
     color: var(--dim);
   }
   .tot-final-label {
-    font-size: clamp(16px, 2.2vw, 19px);
+    font-size: clamp(17px, 1.8vw, 22px);
     font-weight: 700;
     color: var(--ink);
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 12px;
   }
   .tot-badge {
     display: inline-block;
-    padding: 6px 14px;
+    padding: 6px 15px;
     border-radius: 999px;
     background: rgba(226, 197, 174, 0.20);
     border: 1px solid rgba(226, 197, 174, 0.42);
     color: #f3dcc9;
-    font-size: clamp(14px, 2vw, 16px);
+    font-size: clamp(14px, 1.5vw, 18px);
     font-weight: 800;
     letter-spacing: -0.015em;
     line-height: 1.15;
     white-space: nowrap;
   }
   .tot-final-val {
-    font-size: clamp(34px, 6.2vw, 48px);
+    font-size: clamp(34px, 4.6vw, 56px);
     font-weight: 800;
     color: #e8cbb4;
     letter-spacing: -0.03em;
@@ -1144,6 +1153,7 @@
     color: var(--dim);
     font-size: 12px;
     line-height: 1.8;
+    scroll-snap-align: end;
   }
   .footer-brand {
     font-family: "Barlow Condensed", sans-serif;
