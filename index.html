@@ -527,13 +527,16 @@
   }
   .pkg-cta .btn { flex: 1; min-width: 150px; }
 
-  /* LINE UP — Flat Monochrome Museum Wall (no button/hover feel) */
+  /* LINE UP — Flat Monochrome Museum Wall (no button/hover feel, centered last row) */
   .logo-grid {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 12px 16px;
   }
   .logo-card {
+    flex: 0 0 calc((100% - 64px) / 5);
+    max-width: calc((100% - 64px) / 5);
     background: transparent;
     border: none;
     border-radius: 0;
@@ -975,7 +978,7 @@
   /* Responsive */
   @media (max-width: 960px) {
     .loc-grid { grid-template-columns: 1fr; gap: 18px; }
-    .logo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .logo-card { flex: 0 0 calc((100% - 48px) / 4); max-width: calc((100% - 48px) / 4); }
   }
   @media (max-width: 720px) {
     .nav-links { display: none; }
@@ -988,8 +991,8 @@
     .pkg-spec-row { padding: 13px 16px; }
     .spec-name { font-size: 15px; }
     .pkg-receipt { padding: 22px 18px 20px; }
-    .logo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .logo-card { padding: 18px 10px 12px; gap: 10px; }
+    .logo-grid { gap: 10px; }
+    .logo-card { flex: 0 0 calc((100% - 10px) / 2); max-width: calc((100% - 10px) / 2); padding: 18px 10px 12px; gap: 10px; }
     .logo-mark-box { height: 50px; }
     .logo-card img { max-width: 80%; max-height: 40px; }
     .pending-strip, .form-grid { grid-template-columns: 1fr; }
