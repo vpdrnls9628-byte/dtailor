@@ -574,7 +574,7 @@
   .logo-card:hover,
   .logo-card:active {
     z-index: 4;
-    transform: scale(1.16);
+    transform: scale(1.32);
   }
   .logo-mark-box {
     position: relative;
@@ -641,6 +641,26 @@
     font-weight: 400;
     color: var(--muted);
     letter-spacing: 0.02em;
+  }
+
+  /* PPF LINE UP (Pure Black Minimal — STEK) */
+  #ppf-lineup {
+    background: #000000;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .ppf-showcase {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 16px 6px;
+  }
+  .ppf-logo {
+    width: min(260px, 68vw);
+    height: auto;
+    display: block;
+    object-fit: contain;
+    opacity: 0.96;
   }
 
   /* Floating V-KOOL Bottle Lineup (Pure Black GYEON-style) */
@@ -1178,11 +1198,11 @@
     </div>
   </section>
 
-  <!-- LINE UP -->
+  <!-- FILM LINE UP -->
   <section id="lineup">
     <div class="container">
       <div class="section-head center">
-        <h2>LINE UP</h2>
+        <h2>FILM LINE UP</h2>
       </div>
 
       <div class="logo-grid" aria-label="공식 취급 윈도우 틴팅 브랜드 로고 14종">
@@ -1206,6 +1226,19 @@
           <div class="logo-card"><div class="logo-mark-box"><img class="logo-white" src="logos/white/13-ditec.png" alt="DITEC" loading="lazy" style="transform:scale(0.88);"><img class="logo-color" src="logos/color/13-ditec.png" alt="" aria-hidden="true" loading="lazy" style="transform:scale(0.88);"></div><span class="logo-label">디텍</span></div>
           <div class="logo-card"><div class="logo-mark-box"><img class="logo-white" src="logos/white/14-stek.png" alt="STEK" loading="lazy" style="transform:scale(0.86);"><img class="logo-color" src="logos/color/14-stek.png" alt="" aria-hidden="true" loading="lazy" style="transform:scale(0.86);"></div><span class="logo-label">스텍</span></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PPF LINE UP (Pure Black Minimal — STEK) -->
+  <section id="ppf-lineup">
+    <div class="container">
+      <div class="section-head center">
+        <h2>PPF LINE UP</h2>
+        <p class="bottle-sub">스텍(<strong>STEK</strong>) 페인트 프로텍션 필름</p>
+      </div>
+      <div class="ppf-showcase">
+        <img src="logos/white/14-stek.png" alt="STEK PPF" class="ppf-logo" loading="lazy">
       </div>
     </div>
   </section>
