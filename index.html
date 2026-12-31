@@ -341,8 +341,8 @@
   .letter-row {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 8px;
-    max-width: 860px;
+    gap: 16px;
+    max-width: 1180px;
     margin: 0 auto;
     align-items: start;
   }
@@ -360,7 +360,7 @@
   .letter-btn:active { transform: scale(0.95); }
   .letter-btn .glyph {
     font-family: "Cinzel", Georgia, "Pretendard", serif;
-    font-size: clamp(46px, 10.5vw, 124px);
+    font-size: clamp(64px, 15.5vw, 220px);
     font-weight: 600;
     line-height: 1.0;
     letter-spacing: 0.04em;
@@ -372,11 +372,11 @@
     transition: opacity 0.2s ease, transform 0.2s ease, filter 0.2s ease;
   }
   .letter-btn .eng {
-    margin-top: 14px;
+    margin-top: 18px;
     font-family: "Pretendard", sans-serif;
-    font-size: clamp(12px, 1.5vw, 16px);
+    font-size: clamp(13px, 1.5vw, 19px);
     font-weight: 600;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.03em;
     color: rgba(244, 245, 247, 0.72);
     transition: color 0.2s;
   }
@@ -1203,7 +1203,9 @@
     .menu-btn { display: inline-flex; }
     section { padding: 62px 16px; }
     .hero { min-height: calc(100vh - var(--nav-h)); min-height: calc(100svh - var(--nav-h)); padding: 64px 18px 64px; }
-    .pkg-stage { padding: 20px 2px 24px; margin-bottom: 12px; }
+    .pkg-stage { padding: 20px 2px 24px; margin-bottom: 0; }
+    .letter-row { gap: 6px; }
+    .letter-btn .glyph { font-size: clamp(48px, 13.5vw, 72px); }
     .letter-btn { min-height: 82px; padding: 4px 1px; }
     .letter-btn .eng { margin-top: 8px; font-size: 11px; }
     .pkg-spec-row { padding: 14px 16px; }
